@@ -1,0 +1,26 @@
+import IsingFourCycle.Core
+
+#print axioms IsingFourCycle.four_corner_no_cstar_identity
+#print axioms IsingFourCycle.four_corner_B1_decomposition
+#print axioms IsingFourCycle.balanced_corner_sum_identity
+#print axioms IsingFourCycle.rational_corner_diff_B
+#print axioms IsingFourCycle.rational_corner_avg_B
+#print axioms IsingFourCycle.rational_walsh_corner_00
+#print axioms IsingFourCycle.rho1_harmonic_mean_identity
+#print axioms IsingFourCycle.gauge_invariance_B1
+#print axioms IsingFourCycle.weighted_pythagoras
+#print axioms IsingFourCycle.curl_projection_excess_bound
+#print axioms IsingFourCycle.weighted_curl_projection_bound
+#print axioms IsingFourCycle.book_lemma_A_half
+#print axioms IsingFourCycle.maclaurin_book_lemma_B
+#print axioms IsingFourCycle.maclaurin_book_lemma_B_prime
+#print axioms IsingFourCycle.maclaurin_book_lemma_F_edge
+#print axioms IsingFourCycle.large_field_det_factorization
+#print axioms IsingFourCycle.schur_delta_TB_identity
+#print axioms IsingFourCycle.skew_diff_minus_identity
+#print axioms IsingFourCycle.skew_diff_plus_identity
+#print axioms IsingFourCycle.lemma_E_discriminant_identity
+#print axioms IsingFourCycle.theorem4_critical_coeff_at_one
+#print axioms IsingFourCycle.theorem4_coeff_at_half
+#print axioms IsingFourCycle.threshold_beats_fathi_maas_and_ehmt
+#print axioms IsingFourCycle.theorem2_cw_critical_margin

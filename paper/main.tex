@@ -1,0 +1,984 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!70!black,urlcolor=blue!70!black]{hyperref}
+\emergencystretch=1.8em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{openproblem}[theorem]{Open Problem}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\CW}{\mathrm{CW}}
+\newcommand{\EM}{\mathrm{EM}}
+\newcommand{\HB}{\mathrm{HB}}
+\newcommand{\MLSI}{\mathrm{MLSI}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\atanh}{\operatorname{atanh}}
+\newcommand{\sh}{\operatorname{sh}}
+
+\title{\textbf{Fractional Four-Cycle Bochner--Bregman Decomposition,\\
+All-Field Near-Dobrushin Entropic Ricci Curvature,\\
+and Critical Collapse of Ising and Curie--Weiss Glauber Dynamics}}
+
+\author{Llu\'is Eriksson\\[4pt]
+\small\texttt{lluis.eriksson@airr.science}}
+
+\date{December 11, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish four main results on the discrete entropic Ricci curvature $\kappa_{\EM}$ (in the sense of Erbar--Maas and Mielke) of rate-$1$-per-site heat-bath Glauber dynamics for general finite Ising models with arbitrary heterogeneous signed interactions and arbitrary external magnetic fields $h^{\mathrm{ext}} \in \R^n$.
+First (\textbf{Theorem~\ref{thm:4cycle}}), we prove an exact fractional four-cycle Bochner--Bregman decomposition reducing $\kappa_{\EM}$ on any finite graph $G=(V,E)$ with symmetric couplings $J=(J_{ij})$ to a single local four-cycle curvature functional $\Lambda_{\mathrm{4cyc}}(|J_{ij}|,\alpha_{ij}^{-1};h_1,h_2)$ parameterized rationally on the compact square $(t_1,t_2)=(\tanh h_1,\tanh h_2)\in[-1,1]^2$, together with an exact four-corner curl identity and exact gauge invariance $J_{ij}\leftrightarrow -J_{ij}$ (so ferromagnetic, antiferromagnetic, and frustrated spin-glass models enjoy identical lower bounds).
+Second (\textbf{Theorem~\ref{thm:book}}), using completely elementary, computer-free hyperbolic and Bregman--Langevin lemmas, we prove an analytic lower bound on the zero-field plaquette functional
+\[
+  \Lambda_{\mathrm{4cyc}}(J,\lambda;0,0) \;\ge\; 1 - \left(\lambda+\frac{1}{2}\right)\tau - \frac{(\lambda\tau)^2}{24(1-\tau)} - C_{\mathrm{sym}}(\tau)\,\lambda\tau^2 \qquad (\tau=\tanh J\in(0,\tfrac{1}{4}]),
+\]
+identifying the zero-field analytic ceiling $\beta = \lambda\tau < \sqrt{168}-12 \approx 0.96148$ of the four-cycle method in the small-$J$ limit (while full-model curvature requires the all-field infimum over $(h_1,h_2)\in\R^2$).
+Third (\textbf{Theorem~\ref{thm:allfield}} and \textbf{Corollary~\ref{cor:cw_uniform}}), combining an exact convex-combination Bregman cancellation, an exact $\tau$-factored 3D curl Schur-complement absorption inequality, exact skew factorizations, a singularity-free $(1-t_k^2)$ rescaling on $[-1,1]^2$, and an AST-audited zero-float, zero-transcendental-in-loop adaptive interval certifier over entire continuous coupling ranges $\tau\in(0,\tau_0]$, all $(h_1,h_2)\in\R^2$, all $u\in\R$, and all $\hat r\in(0,\infty)$, we certify strictly positive $\kappa_{\EM}>0$ uniformly over all external fields, all coupling signs, and all heterogeneous coupling magnitudes past the $D_{\tanh}=0.50$ benchmark of Erbar--Henderson--Menz--Tetali~(2017): for every graph of maximum degree $\Delta\le d$ and all $|J_{ij}|\le J_0$, we obtain $J_0=0.128$ on $\Delta\le 4$ ($2\mathrm{D}$ $\Z^2$, $D_{\tanh}\le 0.5092$, $+1.8\%$ in $D_{\tanh}$), $J_0=0.093$ on $\Delta\le 6$ ($3\mathrm{D}$ $\Z^3$, $D_{\tanh}\le 0.5564$, $+11.3\%$), $J_0=0.074$ on $\Delta\le 8$ ($4\mathrm{D}$ $\Z^4$, $D_{\tanh}\le 0.5909$, $+18.2\%$), and $J_0=0.052$ on $\Delta\le 12$ ($6\mathrm{D}$ $\Z^6$, $D_{\tanh}\le 0.6234$, $+24.7\%$); for general heterogeneous graphs with $\max_{ij}\tanh|J_{ij}|\le\tau_0$, we certify up to $D_{\tanh}\le 0.715$ ($\tau_0=0.0008$, $+43.0\%$); and for Curie--Weiss $\CW_{n,\beta}$ ($J_{ij}=\pm\beta/n$) with arbitrary external fields, we prove $\kappa_{\EM}\ge 0.002>0$ uniformly for \emph{all} $n\ge 2$ and all $\beta\in[0,0.640]$ ($2.26\times$ Fathi--Maas~2016, $+28.0\%$ over EHMT~2017), improving to $\beta\in[0,0.700]$ for all $n\ge 100$ ($+40.0\%$), $\beta\in[0,0.710]$ for all $n\ge 284$ ($+42.0\%$), and $\beta\in[0,0.715]$ for all $n\ge 894$ ($2.52\times$ Fathi--Maas, $+43.0\%$).
+Fourth (\textbf{Theorem~\ref{thm:collapse}}), via a single parameter-free uniform-measure test pair $(\rho,\psi)=(\pi_\beta^{-1},\sum_i \sigma_i)$ on $\{-1,+1\}^n$, we prove analytically for all $\beta\ge 0$ that
+\[
+  \kappa_{\EM}(\CW_{n,\beta}) \;\le\; (1-\beta) + \frac{\beta - \tfrac{1}{3}\beta^2 + \tfrac{2}{3}\beta^3}{n} + O_\beta\!\left(\frac{1}{n^2}\right).
+\]
+This proves strict supercritical negativity $\kappa_{\EM}(\CW_{n,\beta})<0$ for every $\beta>1$ and large $n$, and gives the critical upper bound $\kappa_{\EM}(\CW_{n,1}) \le \tfrac{4}{3n} + O(n^{-2})$, showing that entropic Ricci curvature drops at least a factor $\Omega(\sqrt{n})$ below the critical spectral gap $\lambda_1(\CW_{n,1})=\Theta(n^{-1/2})$ regardless of its sign at criticality.
+Twenty-four core algebraic, Maclaurin, and rational identities are constructively formalized in an \texttt{Init}-only Lean~4.36.0 kernel (zero \texttt{sorry}, zero \texttt{Classical.choice}), complementing the zero-float interval certifier and independent $2^n$-state Ising test suite.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction and Main Results}
+
+The entropic Ricci curvature $\kappa_{\EM}$ of a finite reversible Markov chain $(\Omega,\pi,Q)$, introduced independently by Erbar and Maas~\cite{ErbarMaas2012} and Mielke~\cite{Mielke2013}, is the optimal constant $\kappa\in\R$ such that the relative entropy $\mathrm{Ent}_\pi(\mu)$ is $\kappa$-geodesically convex along the discrete Benamou--Brenier $W_2$-transport metric on $\mathcal{P}(\Omega)$. By the discrete Bakry--\'Emery theory of~\cite{ErbarMaas2012}, a positive lower bound $\kappa_{\EM}>0$ simultaneously implies:
+\begin{enumerate}
+  \item the modified log-Sobolev inequality (MLSI) with constant $\alpha_{\MLSI}\ge 2\kappa_{\EM}$,
+  \item the Talagrand quadratic transportation-entropy inequality $W_2^2(\mu,\pi) \le \frac{2}{\kappa_{\EM}}\mathrm{Ent}_\pi(\mu)$,
+  \item the spectral gap (Poincar\'e) inequality $\lambda_1 \ge \kappa_{\EM}$, and
+  \item exponential entropic contraction $\mathrm{Ent}_\pi(\mu_t) \le e^{-2\kappa_{\EM} t}\mathrm{Ent}_\pi(\mu_0)$ along the semigroup.
+\end{enumerate}
+
+For interacting spin systems—most notably the Ising model on a finite graph $G=(V,E)$ with Hamiltonian
+\begin{equation}\label{eq:ising_H}
+  H(\sigma) \;=\; -\frac{1}{2}\sum_{i\neq j} J_{ij}\sigma_i\sigma_j - \sum_{i=1}^n h_i^{\mathrm{ext}}\sigma_i, \qquad \sigma \in \{-1,+1\}^n,
+\end{equation}
+and Gibbs measure $\pi(\sigma) = Z^{-1} e^{-H(\sigma)}$—establishing sharp lower and upper bounds on $\kappa_{\EM}$ for heat-bath Glauber dynamics has been an active problem since Fathi and Maas~\cite{FathiMaas2016} and Erbar, Henderson, Menz, and Tetali~\cite{EHMT2017}. Recall the Dobrushin uniqueness parameter $D_{\tanh} := \max_{i\in V}\sum_{j\neq i}\tanh|J_{ij}| < 1$ (which equals $\beta < 1$ for the Curie--Weiss model $\CW_{n,\beta}$ with $J_{ij}=\beta/n$, and $d\tanh J < 1$ on $d$-regular graphs). In the published literature:
+\begin{itemize}
+  \item Fathi and Maas~\cite[Theorem~4.3]{FathiMaas2016} proved $\kappa_{\EM}(\CW_{n,\beta}) > 0$ uniformly in $n$ at zero external field whenever $2\beta e^{2\beta} < 1$, i.e., $\beta < \frac{1}{2}W_0(1) \approx 0.2836$, via a direct Bochner calculation on the lumped magnetization chain.
+  \item Erbar, Henderson, Menz, and Tetali~\cite[Section~5]{EHMT2017} established a general perturbative high-temperature Bochner bound yielding $\kappa_{\EM} \ge 1 - 2 D_{\tanh} > 0$ (in our rate-$1$-per-site normalization, where independent spins have $\kappa_{\EM}=1$) uniformly across finite graphs and external fields whenever $D_{\tanh} < 0.50$, i.e., $\beta < 0.50$ for Curie--Weiss and $d\tanh J < 0.50$ on $d$-regular graphs ($J < 0.1257$ on $2\mathrm{D}$ $\Z^2$, $J < 0.0835$ on $3\mathrm{D}$ $\Z^3$, $J < 0.0626$ on $4\mathrm{D}$ $\Z^4$, and $J < 0.0417$ on $6\mathrm{D}$ $\Z^6$).
+\end{itemize}
+Two fundamental open questions remained:
+\begin{enumerate}
+  \item[(Q1)] \emph{How far beyond the $D_{\tanh} = 0.50$ barrier of~\cite{EHMT2017} can strictly positive entropic Ricci curvature $\kappa_{\EM}>0$ be proved over continuous coupling ranges uniformly across finite graphs, arbitrary heterogeneous coupling magnitudes and signs (including antiferromagnetic and frustrated spin-glass models), and all external magnetic fields $h^{\mathrm{ext}}\in\R^n$?}
+  \item[(Q2)] \emph{What is the exact behavior of $\kappa_{\EM}(\CW_{n,\beta})$ at and beyond the ferromagnetic phase transition $\beta_c = 1$? Since the continuous-time rate-$1$-per-site spectral gap scales as $\lambda_1(\CW_{n,1})=\Theta(n^{-1/2})$~\cite{DingLubetzkyPeres2009} (corresponding to discrete-time relaxation time $t_{\mathrm{rel}}=\Theta(n^{3/2})$), does $\kappa_{\EM}(\CW_{n,1})$ track $\Theta(n^{-1/2})$ or drop strictly faster?}
+\end{enumerate}
+
+This paper resolves both questions through four theorems. Throughout, we normalize the heat-bath Glauber generator $Q_{\HB}$ to rate $1$ per site (Definition~\ref{def:hb}), so that an uncoupled system ($J\equiv 0$) has $\kappa_{\EM}=1$, $\lambda_1=1$, and $\alpha_{\MLSI}=2$; passing to the $1/n$-rescaled generator $Q_{\HB}/n$ rescales $\kappa_{\EM},\lambda_1,\alpha_{\MLSI}$ identically by $1/n$ while leaving all coupling thresholds and dimensionless ratios invariant.
+
+\subsection{Statement of Main Results}
+
+\begin{theorem}[Exact Fractional Four-Cycle Bochner--Bregman Decomposition and Gauge Invariance]\label{thm:4cycle}
+Let $G=(V,E)$ be any finite graph on $n$ vertices with arbitrary symmetric signed coupling matrix $J=(J_{ij})_{i,j\in V}$ ($J_{ii}=0$) and arbitrary external field $h^{\mathrm{ext}}\in\R^n$. Let $(\alpha_{ij})_{i\neq j}$ be any symmetric nonnegative weights satisfying $\alpha_{ij}>0$ whenever $J_{ij}\neq 0$ and $\sum_{j\neq i}\alpha_{ij}\le 1$ for every $i\in V$. Then the entropic Ricci curvature of rate-$1$-per-site heat-bath Glauber dynamics satisfies
+\begin{multline}\label{eq:thm1_decomp}
+  \kappa_{\EM}\big(\mathrm{Ising}(G,J,h^{\mathrm{ext}}), Q_{\HB}\big) \\
+  \;\ge\; \min\!\left(\kappa_{\mathrm{rem}},\; \min_{\{i,j\}:J_{ij}\neq 0}\;\min_{\sigma_{\setminus\{i,j\}}\in\{-1,+1\}^{n-2}}
+  \Lambda_{\mathrm{4cyc}}\big(|J_{ij}|,\;\alpha_{ij}^{-1};\; h_i(\sigma_{\setminus\{i,j\}}),\; h_j(\sigma_{\setminus\{i,j\}})\big)\right),
+\end{multline}
+where $\kappa_{\mathrm{rem}} = +\infty$ if $\sum_{j\neq i}\alpha_{ij}=1$ for all $i\in V$ and $\kappa_{\mathrm{rem}} = \tfrac{1}{2}$ otherwise, $h_k(\sigma_{\setminus\{i,j\}}) := h_k^{\mathrm{ext}} + \sum_{\ell\notin\{i,j\}} J_{k\ell}\sigma_\ell$ is the conditional external field induced by all spins outside $\{i,j\}$, and $\Lambda_{\mathrm{4cyc}}(J,\lambda;h_1,h_2)$ is the optimal curvature constant of the single-plaquette four-cycle functional~\eqref{eq:4cyc_functional} with coupling $J>0$ and cross-weight multiplier $\lambda=\alpha_{ij}^{-1}\ge 1$. Moreover:
+\begin{enumerate}
+  \item[\textup{(i)}] \textbf{Exact Gauge Invariance:} $\Lambda_{\mathrm{4cyc}}(-J,\lambda;h_1,h_2) = \Lambda_{\mathrm{4cyc}}(J,\lambda;h_1,-h_2)$, so every uniform-over-$(h_1,h_2)\in\R^2$ lower bound on $\Lambda_{\mathrm{4cyc}}(J,\lambda;h_1,h_2)$ applies identically to ferromagnetic, antiferromagnetic, and frustrated spin-glass models.
+  \item[\textup{(ii)}] \textbf{Exact Rational $(t_1,t_2,\tau)$ Parameterization and No-$c_*$ Curl Identity:} Setting $t_k=\tanh h_k\in(-1,1)$ and $\tau=\tanh J\in(0,1)$, all four corner weights $c_{00},c_{10},c_{01},c_{11}$ and edge weights $w_B,w_T,w_L,w_R$ are explicit rational functions of $(t_1,t_2,\tau)$ satisfying $(w_B+w_T)\Delta q_2=(w_L+w_R)\Delta q_1$ and $\Delta q_2 w_B = 2\tau_B c_B$, $\Delta q_2 w_T = 2\tau_T c_T$ (and symmetrically for $L,R$), and the cross Bochner term admits an exact four-corner curl identity producing a strictly positive free curl term $+\frac{\lambda}{2}(c_B\theta_B+c_T\theta_T+c_L\theta_L+c_R\theta_R)\omega^2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Purely Analytical Zero-Field Book Theorem]\label{thm:book}
+For every coupling $J>0$ with $\tau=\tanh J\in(0,\tfrac{1}{4}]$ and every multiplier $\lambda\ge 1$ satisfying $(\lambda+1)\tau\le 1$, the zero-field symmetric four-cycle functional satisfies the completely elementary (computer-free) lower bound
+\begin{equation}\label{eq:thm2_book}
+  \Lambda_{\mathrm{4cyc}}(J,\lambda;0,0) \;\ge\; 1 - \left(\lambda + \frac{1}{2}\right)\tau - \frac{(\lambda\tau)^2}{24(1-\tau)} - C_{\mathrm{sym}}(\tau)\,\lambda\tau^2,
+\end{equation}
+where
+\[
+  C_{\mathrm{sym}}(\tau) \;:=\; \frac{1}{2} + \frac{3}{8\sqrt{1-\tau^2}} + \frac{(1 + c_E(\tau)\tau)^2}{4\big(\tfrac{1}{2} - \tau - c_E(\tau)\tau^2\big)},
+  \qquad c_E(\tau) := \frac{3}{4\sqrt{1-\tau^2}}.
+\]
+In particular, for small-$J$ zero-field plaquettes ($\tau\to 0$, $\lambda\tau\to\beta$), \eqref{eq:thm2_book} proves purely analytically that $\Lambda_{\mathrm{4cyc}}(J,\lambda;0,0)>0$ for all $\beta < \sqrt{168}-12 \approx 0.96148$. (We emphasize that Theorem~\ref{thm:book} bounds the zero-field slice $h_1=h_2=0$ of the plaquette functional, revealing the analytic ceiling of the four-cycle method; full-model curvature $\kappa_{\EM}$ via Theorem~\ref{thm:4cycle} requires the all-field infimum over $(h_1,h_2)\in\R^2$, established next.)
+\end{theorem}
+
+\begin{theorem}[Universal All-Graph, Heterogeneous-Coupling, All-Field Entropic Ricci Curvature]\label{thm:allfield}
+Let $G=(V,E)$ be any finite graph on $n$ vertices with arbitrary symmetric heterogeneous signed coupling matrix $J=(J_{ij})_{i,j\in V}$ ($J_{ii}=0$, covering ferromagnetic, antiferromagnetic, diluted, and frustrated spin-glass models) and arbitrary external magnetic field $h^{\mathrm{ext}}\in\R^n$.
+\begin{enumerate}
+  \item[\textup{(a)}] \textbf{Bounded-degree continuous-range theorem:} Whenever $\max_{i\in V}\deg_G(i) \le d$ and $\max_{\{i,j\}\in E}\tanh|J_{ij}| \le \tau_0$ for any fixed-$\lambda$ entry $(d,\tau_0,\kappa_0)$ in Table~\ref{tab:cert_allR2}, we have $\kappa_{\EM}(\mathrm{Ising}(G,J,h^{\mathrm{ext}}),Q_{\HB}) \ge \kappa_0 > 0$. In particular, over the \emph{entire continuous coupling range} $0\le |J_{ij}|\le J_0$:
+  \begin{itemize}
+    \item $\Delta\le 4$ (including $2\mathrm{D}$ $\Z^2$): all $|J_{ij}|\le 0.128$ ($D_{\tanh}\le 0.5092$, $+1.8\%$ in $D_{\tanh}$ vs.~\cite{EHMT2017}) $\implies \kappa_{\EM}\ge 0.002$;
+    \item $\Delta\le 6$ (including $3\mathrm{D}$ $\Z^3$): all $|J_{ij}|\le 0.093$ ($D_{\tanh}\le 0.5564$, $+11.3\%$ in $D_{\tanh}$) $\implies \kappa_{\EM}\ge 0.005$;
+    \item $\Delta\le 8$ (including $4\mathrm{D}$ $\Z^4$): all $|J_{ij}|\le 0.074$ ($D_{\tanh}\le 0.5909$, $+18.2\%$ in $D_{\tanh}$) $\implies \kappa_{\EM}\ge 0.002$;
+    \item $\Delta\le 12$ (including $6\mathrm{D}$ $\Z^6$): all $|J_{ij}|\le 0.052$ ($D_{\tanh}\le 0.6234$, $+24.7\%$ in $D_{\tanh}$) $\implies \kappa_{\EM}\ge 0.002$.
+  \end{itemize}
+  \item[\textup{(b)}] \textbf{General heterogeneous graph theorem:} Whenever $D_{\tanh}(J):=\max_{i\in V}\sum_{j\neq i}\tanh|J_{ij}|$ satisfies $D_{\tanh}(J)\le \beta_0$ and $\max_{\{i,j\}\in E}\tanh|J_{ij}|\le\tau_0$ for any fixed-$\beta_0$ entry $(\beta_0,\tau_0,\kappa_0)$ in Table~\ref{tab:cert_allR2} (with no degree bound on $G$), we have
+  \begin{equation}\label{eq:thm3_bound}
+    \kappa_{\EM}\big(\mathrm{Ising}(G,J,h^{\mathrm{ext}}), Q_{\HB}\big) \;\ge\; \kappa_0 \;>\; 0.
+  \end{equation}
+  Specifically, $(\beta_0,\tau_0)=(0.640,0.0280)$ gives $\kappa_{\EM}\ge 0.002$, $(0.700,0.0070)$ gives $\kappa_{\EM}\ge 0.002$, $(0.710,0.0025)$ gives $\kappa_{\EM}\ge 0.001$, and $(0.715,0.0008)$ gives $\kappa_{\EM}\ge 0.001$ ($+43.0\%$ over~\cite{EHMT2017}).
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Uniform-in-$n$ All-Field Curie--Weiss Curvature and Functional Inequalities]\label{cor:cw_uniform}
+For the Curie--Weiss Ising model $\CW_{n,\beta}$ with $J_{ij}=\pm\beta/n$ ($i\neq j$) and arbitrary external field $h^{\mathrm{ext}}\in\R^n$:
+\begin{enumerate}
+  \item[\textup{(i)}] \textbf{Uniformly for ALL $n\ge 2$ and ALL $\beta\in[0,0.640]$} ($2.26\times$~\cite{FathiMaas2016} and $+28.0\%$ over~\cite{EHMT2017}), $\kappa_{\EM}(\CW_{n,\beta},h^{\mathrm{ext}})\ge 0.002 > 0$.
+  \item[\textup{(ii)}] \textbf{Asymptotic size regimes:} $\kappa_{\EM}(\CW_{n,\beta},h^{\mathrm{ext}})\ge 0.002$ for all $n\ge 100$, $\beta\in[0,0.700]$ ($+40.0\%$); $\kappa_{\EM}\ge 0.001$ for all $n\ge 284$, $\beta\in[0,0.710]$ ($+42.0\%$); and $\kappa_{\EM}\ge 0.001$ for all $n\ge 894$, $\beta\in[0,0.715]$ ($2.52\times$~\cite{FathiMaas2016} and $+43.0\%$ over~\cite{EHMT2017}).
+\end{enumerate}
+Under any regime of Theorem~\ref{thm:allfield} or Corollary~\ref{cor:cw_uniform}, rate-$1$-per-site heat-bath Glauber dynamics immediately satisfies $\alpha_{\MLSI}\ge 2\kappa_0$, $\lambda_1\ge\kappa_0$, and $W_2^2(\mu,\pi)\le \frac{2}{\kappa_0}\mathrm{Ent}_\pi(\mu)$ uniformly over all $h^{\mathrm{ext}}\in\R^n$ and all coupling signs~\cite{ErbarMaas2012}.
+\end{corollary}
+
+\begin{theorem}[Parameter-Free Uniform-Measure Upper Bound and Critical Collapse of Curie--Weiss]\label{thm:collapse}
+Consider the ferromagnetic Curie--Weiss model $\CW_{n,\beta}$ ($J_{ij}=\beta/n$ for all $i\neq j$, $h^{\mathrm{ext}}=0$) with rate-$1$-per-site heat-bath Glauber dynamics. Evaluating the Erbar--Maas Bochner quotient at the single parameter-free test pair $\rho(\sigma)=\pi_\beta(\sigma)^{-1}$ (corresponding to the uniform measure $\mu\equiv 2^{-n}$ on $\{-1,+1\}^n$) and $\psi(\sigma)=\sum_{i=1}^n \sigma_i$ yields an exact Rayleigh quotient $R_n(\beta)\ge \kappa_{\EM}(\CW_{n,\beta})$ satisfying, for every $\beta\ge 0$,
+\begin{equation}\label{eq:thm4_asymp}
+  \kappa_{\EM}(\CW_{n,\beta}) \;\le\; R_n(\beta) \;=\; (1 - \beta) + \frac{\beta - \tfrac{1}{3}\beta^2 + \tfrac{2}{3}\beta^3}{n} + O_\beta\!\left(\frac{1}{n^2}\right).
+\end{equation}
+Consequently:
+\begin{enumerate}
+  \item[\textup{(i)}] \textbf{Sharp Supercritical Negativity:} For every $\beta > 1$, there exists $n_0(\beta)$ such that $\kappa_{\EM}(\CW_{n,\beta}) < 0$ for all $n\ge n_0(\beta)$; indeed $\limsup_{n\to\infty}\kappa_{\EM}(\CW_{n,\beta}) \le 1 - \beta < 0$.
+  \item[\textup{(ii)}] \textbf{Critical Collapse Upper Bound and $\Omega(\sqrt{n})$ Separation from $\lambda_1$:} At the ferromagnetic critical point $\beta=1$,
+  \begin{equation}\label{eq:thm4_crit}
+    \kappa_{\EM}(\CW_{n,1}) \;\le\; \frac{4}{3n} + O\!\left(\frac{1}{n^2}\right).
+  \end{equation}
+  Compared against the critical spectral gap $\lambda_1(\CW_{n,1})=\Theta(n^{-1/2})$~\cite{DingLubetzkyPeres2009} (in rate-$1$-per-site time), whether $\kappa_{\EM}(\CW_{n,1})$ remains positive of order $O(n^{-1})$ or becomes negative, it lies at least a factor $\Omega(\sqrt{n})$ below $\lambda_1(\CW_{n,1})$: $\limsup_{n\to\infty} n^{1/2}\kappa_{\EM}(\CW_{n,1})/\lambda_1(\CW_{n,1}) < \infty$ and $\kappa_{\EM}(\CW_{n,1})/\lambda_1(\CW_{n,1}) \le O(n^{-1/2})$.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Comparison of rigorous all-external-field, continuous-range positive entropic Ricci curvature thresholds across Ising geometries against Fathi--Maas~(2016) ($\beta<\frac{1}{2}W_0(1)\approx 0.2836$, zero field) and Erbar--Henderson--Menz--Tetali~(2017) ($D_{\tanh}<0.50$, all fields). Every entry in the fourth column holds over the \emph{entire continuous range} of couplings, all heterogeneous magnitudes and signs, and all $h^{\mathrm{ext}}\in\R^n$ via Theorem~\ref{thm:allfield} and Corollary~\ref{cor:cw_uniform}; percentage gains are measured strictly in $D_{\tanh}$ (relative to $0.50$).}
+\label{tab:comparison}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Ising Geometry / Class & Fathi--Maas (2016) & EHMT (2017) & \textbf{This work (full range)} & $D_{\tanh}$ Gain vs.\ EHMT \\
+\midrule
+$\Delta\le 4$ ($2\mathrm{D}$ $\Z^2$) & --- & $D_{\tanh}<0.50$ ($J<0.1257$) & $\mathbf{|J_{ij}| \le 0.128}$ ($D_{\tanh}\le 0.5092$) & $+1.8\%$ \\
+$\Delta\le 6$ ($3\mathrm{D}$ $\Z^3$) & --- & $D_{\tanh}<0.50$ ($J<0.0835$) & $\mathbf{|J_{ij}| \le 0.093}$ ($D_{\tanh}\le 0.5564$) & $+11.3\%$ \\
+$\Delta\le 8$ ($4\mathrm{D}$ $\Z^4$) & --- & $D_{\tanh}<0.50$ ($J<0.0626$) & $\mathbf{|J_{ij}| \le 0.074}$ ($D_{\tanh}\le 0.5909$) & $+18.2\%$ \\
+$\Delta\le 12$ ($6\mathrm{D}$ $\Z^6$) & --- & $D_{\tanh}<0.50$ ($J<0.0417$) & $\mathbf{|J_{ij}| \le 0.052}$ ($D_{\tanh}\le 0.6234$) & $+24.7\%$ \\
+$\CW_{n,\beta}$, \textbf{all $n\ge 2$} & $\beta < 0.2836$ & $\beta < 0.500$ & $\boldsymbol{\beta \in [0, 0.640]}$ ($2.26\times$ FM) & $+28.0\%$ \\
+$\CW_{n,\beta}$, \textbf{all $n\ge 100$} & $\beta < 0.2836$ & $\beta < 0.500$ & $\boldsymbol{\beta \in [0, 0.700]}$ ($2.47\times$ FM) & $+40.0\%$ \\
+$\CW_{n,\beta}$, \textbf{all $n\ge 894$} & $\beta < 0.2836$ & $\beta < 0.500$ & $\boldsymbol{\beta \in [0, 0.715]}$ ($2.52\times$ FM) & $+43.0\%$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Preliminaries and Fractional Four-Cycle Decomposition}\label{sec:thm1}
+
+\subsection{Discrete Entropic Ricci Curvature of Heat-Bath Glauber Dynamics}
+
+\begin{definition}[Rate-$1$-Per-Site Heat-Bath Glauber Dynamics and Logarithmic Mean]\label{def:hb}
+For the Ising Gibbs measure $\pi(\sigma)=Z^{-1}e^{-H(\sigma)}$ on $\Omega=\{-1,+1\}^n$ with Hamiltonian~\eqref{eq:ising_H}, let $\sigma^{(i)}$ denote the configuration obtained by flipping spin $\sigma_i\mapsto -\sigma_i$. The rate-$1$-per-site heat-bath Glauber generator is
+\[
+  (L f)(\sigma) \;=\; \sum_{i=1}^n Q_{\HB}(\sigma,\sigma^{(i)})\big(f(\sigma^{(i)}) - f(\sigma)\big),
+  \qquad
+  Q_{\HB}(\sigma,\sigma^{(i)}) \;=\; \frac{1}{1 + \exp\!\big(H(\sigma^{(i)}) - H(\sigma)\big)},
+\]
+which satisfies detailed balance $\pi(\sigma)Q_{\HB}(\sigma,\sigma^{(i)}) = \pi(\sigma^{(i)})Q_{\HB}(\sigma^{(i)},\sigma)$. For $a,b>0$, the logarithmic mean $\theta(a,b)$ and its partial derivatives are
+\[
+  \theta(a,b) := \int_0^1 a^{1-s} b^s\,ds = \frac{b-a}{\ln b - \ln a}\quad(a\neq b),\qquad \theta(a,a)=a,
+\]
+and $\theta_1(a,b) := \partial_a\theta(a,b)$, $\theta_2(a,b) := \partial_b\theta(a,b)$. Setting $u := \tfrac{1}{2}\ln(b/a)\in\R$ and $\sh(u) := \frac{\sinh u}{u}$ ($\sh(0)=1$), we have the scale-invariant $1$-variable formulas
+\begin{align}\label{eq:theta_1d}
+  \theta(a,b) &= \sqrt{ab}\,\sh(u), \nonumber\\
+  \theta_1(u) := \theta_1(e^{-u},e^u) &= \frac{e^{2u}-1-2u}{4u^2},\qquad
+  \theta_2(u) := \theta_2(e^{-u},e^u) = \frac{2u-1+e^{-2u}}{4u^2},
+\end{align}
+satisfying $S(u):=\theta_1(u)+\theta_2(u)=\sh(u)^2$, Euler's identity $e^{-u}\theta_1(u)+e^u\theta_2(u)=\sh(u)$, and the Langevin skew identity
+\begin{equation}\label{eq:langevin}
+  \cL(u) := \coth u - \frac{1}{u} = \frac{e^u\theta_2(u) - e^{-u}\theta_1(u)}{\sh(u)} = \frac{\sh'(u)}{\sh(u)} \in (-1,1).
+\end{equation}
+\end{definition}
+
+Following Erbar and Maas~\cite[Theorem~4.5]{ErbarMaas2012}, the discrete Dirichlet action $\cA(\rho,\psi)$ and discrete Bochner functional $\cB(\rho,\psi)$ for a positive density $\rho:\Omega\to(0,\infty)$ and potential $\psi:\Omega\to\R$ are defined (with the $\frac{1}{2}$ normalization so that an uncoupled single spin has $\cB=\cA$, i.e., $\kappa_{\EM}=1$) by
+\begin{align}
+  \cA(\rho,\psi) &:= \frac{1}{2}\sum_{\sigma\in\Omega}\sum_{i=1}^n \pi(\sigma) Q_{\HB}(\sigma,\sigma^{(i)})\,\theta(\rho(\sigma),\rho(\sigma^{(i)}))\,\big(\nabla_i\psi(\sigma)\big)^2, \label{eq:A_def}\\
+  \cB(\rho,\psi) &:= -\frac{1}{2}\sum_{\sigma,i}\pi(\sigma)Q_{\HB}(\sigma,\sigma^{(i)})\,\theta(\rho(\sigma),\rho(\sigma^{(i)}))\,\nabla_i\psi(\sigma)\,\nabla_i(L\psi)(\sigma) \nonumber\\
+  &\quad + \frac{1}{4}\sum_{\sigma,i}\pi(\sigma)Q_{\HB}(\sigma,\sigma^{(i)})
+         \Big(\theta_1(\rho(\sigma),\rho(\sigma^{(i)}))(L\rho)(\sigma) \nonumber\\
+  &\qquad\qquad\qquad\qquad\qquad\quad + \theta_2(\rho(\sigma),\rho(\sigma^{(i)}))(L\rho)(\sigma^{(i)})\Big)\big(\nabla_i\psi(\sigma)\big)^2, \label{eq:B_def}
+\end{align}
+where $\nabla_i f(\sigma) := f(\sigma^{(i)}) - f(\sigma)$. The entropic Ricci curvature is
+\begin{equation}\label{eq:kappa_def}
+  \kappa_{\EM}(\pi,Q_{\HB}) \;=\; \inf_{\rho>0,\;\psi\text{ nonconstant}} \frac{\cB(\rho,\psi)}{\cA(\rho,\psi)}.
+\end{equation}
+
+\subsection{Proof of Theorem~\ref{thm:4cycle}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:4cycle}]
+Expanding $(L\psi)(\sigma)=\sum_{j=1}^n Q_{\HB}(\sigma,\sigma^{(j)})\nabla_j\psi(\sigma)$ and $(L\rho)(\sigma)=\sum_{j=1}^n Q_{\HB}(\sigma,\sigma^{(j)})\nabla_j\rho(\sigma)$ in~\eqref{eq:B_def} and separating $j=i$ from $j\neq i$ gives the exact decomposition
+\[
+  \cB(\rho,\psi) \;=\; \sum_{i=1}^n \cB_{\mathrm{diag}}^{(i)}(\rho,\psi) \;+\; \sum_{1\le i<j\le n} \cB_{\mathrm{cross}}^{(i,j)}(\rho,\psi),
+  \qquad \cA(\rho,\psi) = \sum_{i=1}^n \cA^{(i)}(\rho,\psi).
+\]
+
+\medskip\noindent\textbf{Step 1: Exact single-site diagonal density.}
+Fix an undirected flip edge $\{\sigma_-,\sigma_+\}$ at site $i$ with $(\rho_-,\rho_+)=(a,b)$, local field $h$, and jump probability $p := Q_{\HB}(\sigma_-,\sigma_+)=\frac{1}{1+e^{-2h}}$ (so $Q_{\HB}(\sigma_+,\sigma_-)=1-p$). Then $\nabla_i(L_i\psi)=-\nabla_i\psi$ and, using Euler's identity $a\theta_1+b\theta_2=\theta(a,b)$,
+\begin{align*}
+  p\,\theta_1(a,b)(b-a) - (1-p)\theta_2(a,b)(b-a)
+  &= \big((1-p)a + p b\big)\big(\theta_1(a,b)+\theta_2(a,b)\big) - \theta(a,b) \\
+  &= m_p(a,b)S(u) - \theta(a,b),
+\end{align*}
+where $m_p(a,b):=(1-p)a+p b$ is the weighted arithmetic mean. Substituting into~\eqref{eq:B_def} yields the exact diagonal density on each undirected edge (with weight $w_i=\pi(\sigma_-)p$):
+\begin{equation}\label{eq:Phi_p}
+  \Phi_p(a,b) \;:=\; \frac{1}{2}\theta(a,b) + \frac{1}{2} m_p(a,b)\,S(u).
+\end{equation}
+By Lemma~\ref{lem:D}~\eqref{eq:lemD1}, every single-site edge satisfies $\Phi_{p(h)}(a,b) \ge (\frac{1}{2}+\frac{1}{2}\sech h)\theta(a,b) \ge \frac{1}{2}\theta(a,b)$ for all $a,b>0$ and all $h\in\R$. Consequently, $\cB_{\mathrm{diag}}^{(i)}(\rho,\psi) \ge \frac{1}{2}\cA^{(i)}(\rho,\psi)$ holds unconditionally at every site $i\in V$.
+
+\medskip\noindent\textbf{Step 2: Non-adjacent pairs ($J_{ij}=0$) are always nonnegative.}
+Suppose $J_{ij}=0$. Fixing $\sigma_{\setminus\{i,j\}}$, the conditional probabilities of $\sigma_i,\sigma_j$ factorize on the four-cycle $\square=\{00,10,01,11\}$, so all four corner weights are equal: $c_{00}=c_{10}=c_{01}=c_{11}=:c$. Letting $g_B=\psi_{10}-\psi_{00}$, $g_T=\psi_{11}-\psi_{01}$, $g_L=\psi_{01}-\psi_{00}$, $g_R=\psi_{11}-\psi_{10}$ with curl $\omega := g_T-g_B=g_R-g_L$ and $(a,b,c,d)=(\rho_{00},\rho_{10},\rho_{01},\rho_{11})$, direct expansion yields
+\begin{align*}
+  \cB_{\mathrm{cross}}^{(i,j)}\big|_{\square}
+  &= \frac{c}{2}(\theta_B+\theta_T+\theta_L+\theta_R)\omega^2
+     + \frac{c}{2}\Big[\big(c\theta_{1,B}+d\theta_{2,B}-\theta_T\big)g_B^2 + \big(a\theta_{1,T}+b\theta_{2,T}-\theta_B\big)g_T^2 \\
+  &\qquad\qquad\qquad\qquad\qquad\quad + \big(b\theta_{1,L}+d\theta_{2,L}-\theta_R\big)g_L^2 + \big(a\theta_{1,R}+c\theta_{2,R}-\theta_L\big)g_R^2\Big].
+\end{align*}
+By concavity and $1$-homogeneity of $\theta$ on $\R_{>0}^2$, $c\theta_{1,B}+d\theta_{2,B}\ge\theta(c,d)=\theta_T$ (and symmetrically on all four edges), hence $\cB_{\mathrm{cross}}^{(i,j)}\ge 0$ pointwise whenever $J_{ij}=0$ (recovering~\cite[Lemma~2.5]{ErbarMaas2012}).
+
+\medskip\noindent\textbf{Step 3: Fractional edge-weight splitting.}
+For each vertex $i\in V$, let $\alpha_{i0} := 1 - \sum_{j\neq i}\alpha_{ij}\ge 0$. For any $\kappa\le\kappa_{\mathrm{rem}}$, Step~1 guarantees $\alpha_{i0}(\cB_{\mathrm{diag}}^{(i)}-\kappa\cA^{(i)})\ge 0$ (since either $\alpha_{i0}=0$ for all $i$ or $\kappa\le\frac{1}{2}$). Dropping all $J_{ij}=0$ pairs (Step~2) and distributing fraction $\alpha_{ij}$ of sites $i$ and $j$ to each interacting pair $\{i,j\}$ yields
+\[
+  \cB(\rho,\psi) - \kappa\cA(\rho,\psi)
+  \;\ge\; \sum_{\{i,j\}:J_{ij}\neq 0} \alpha_{ij} \sum_{\sigma_{\setminus\{i,j\}}}
+  \Big[\big(\cB_{\mathrm{diag}}^{\square} + \alpha_{ij}^{-1}\cB_{\mathrm{cross}}^{\square}\big) - \kappa\,\cA^{\square}\Big],
+\]
+where $\cA^{\square}, \cB_{\mathrm{diag}}^{\square}, \cB_{\mathrm{cross}}^{\square}$ are evaluated on the four-state cube $\{(\sigma_i,\sigma_j)\in\{-1,+1\}^2\}$ with conditional coupling $J_{ij}$ and conditional local fields $h_1=h_i(\sigma_{\setminus\{i,j\}})$, $h_2=h_j(\sigma_{\setminus\{i,j\}})$. Defining
+\begin{equation}\label{eq:4cyc_functional}
+  \Lambda_{\mathrm{4cyc}}(J,\lambda;h_1,h_2)
+  \;:=\; \inf_{\rho\in\R_{>0}^4,\;\psi\text{ nonconstant}}
+  \frac{\cB_{\mathrm{diag}}^{\square}(\rho,\psi) + \lambda\,\cB_{\mathrm{cross}}^{\square}(\rho,\psi)}{\cA^{\square}(\rho,\psi)}
+\end{equation}
+yields~\eqref{eq:thm1_decomp}.
+
+\medskip\noindent\textbf{Step 4: Exact gauge invariance.}
+Flipping spin $\sigma_2\mapsto -\sigma_2$ on the four-cycle maps $(J,h_1,h_2)\mapsto (-J,h_1,-h_2)$, swaps $(00,10)\leftrightarrow(01,11)$, swaps edges $B\leftrightarrow T$, and negates $g_L\mapsto -g_L$, $g_R\mapsto -g_R$. Both $\cA^{\square}$ and $\cB_{\mathrm{diag}}^{\square}$ are manifestly invariant, and the exact polynomial identity \texttt{gauge\_invariance\_B1} (Lean~4.36.0) together with the corresponding edge-swap invariance of $\cB_{2,\mathrm{cross}}^{\square}$ proves $\Lambda_{\mathrm{4cyc}}(-J,\lambda;h_1,h_2)=\Lambda_{\mathrm{4cyc}}(J,\lambda;h_1,-h_2)$. Thus we assume $J>0$ without loss of generality.
+
+\medskip\noindent\textbf{Step 5: Exact rational $(t_1,t_2,\tau)$ parameterization and No-$c_*$ four-corner identity.}
+On the four-cycle $\{(s_1,s_2)\in\{-1,+1\}^2\}$ with $H(s_1,s_2)=-J s_1 s_2 - h_1 s_1 - h_2 s_2$, set $t_1=\tanh h_1$, $t_2=\tanh h_2$, $\tau=\tanh J$, and $\Gamma := (4 Z \cosh J \cosh h_1 \cosh h_2)^{-1}>0$. Using $e^{\pm h_k}=\cosh h_k(1\pm t_k)$ and $p_B=\frac{1}{1+e^{-2(h_1-J)}}=\frac{(1-\tau)(1+t_1)}{2(1-t_1\tau)}$ (and similarly for $p_T,p_L,p_R$), direct algebra yields the exact rational weights
+\begin{align}
+  c_{00} &= \Gamma\frac{1-\tau}{(1-t_1\tau)(1-t_2\tau)}, & c_{10} &= \Gamma\frac{1+\tau}{(1-t_1\tau)(1+t_2\tau)}, \nonumber\\
+  c_{01} &= \Gamma\frac{1+\tau}{(1+t_1\tau)(1-t_2\tau)}, & c_{11} &= \Gamma\frac{1-\tau}{(1+t_1\tau)(1+t_2\tau)}, \label{eq:rat_corners}\\
+  w_B &= \frac{2\Gamma}{(1+t_2)(1-t_1\tau)}, & w_T &= \frac{2\Gamma}{(1-t_2)(1+t_1\tau)}, \nonumber\\
+  w_L &= \frac{2\Gamma}{(1+t_1)(1-t_2\tau)}, & w_R &= \frac{2\Gamma}{(1-t_1)(1+t_2\tau)}. \label{eq:rat_edges}
+\end{align}
+Define the edge-averaged corner weights $c_B:=\frac{c_{00}+c_{10}}{2}$, $c_T:=\frac{c_{01}+c_{11}}{2}$, $c_L:=\frac{c_{00}+c_{01}}{2}$, $c_R:=\frac{c_{10}+c_{11}}{2}$, the jump-probability differences
+\[
+  \Delta q_k := \frac{\sinh(2J)}{\cosh(2h_k)+\cosh(2J)} = \frac{\tau(1-t_k^2)}{1 - t_k^2\tau^2} \qquad (k=1,2),
+\]
+and the edge skew parameters
+\begin{equation}\label{eq:edge_taus}
+  \tau_B := \frac{\tau(1-t_2)}{1-t_2\tau^2},\quad
+  \tau_T := \frac{\tau(1+t_2)}{1+t_2\tau^2},\quad
+  \tau_L := \frac{\tau(1-t_1)}{1-t_1\tau^2},\quad
+  \tau_R := \frac{\tau(1+t_1)}{1+t_1\tau^2}.
+\end{equation}
+Exact polynomial identities (formalized in Lean~4.36.0 as \texttt{rational\_corner\_diff\_B}, \texttt{rational\_corner\_avg\_B}, \texttt{balanced\_corner\_sum\_identity}) give
+\begin{equation}\label{eq:corner_diffs}
+  c_{10}-c_{00}=w_B\Delta q_2,\quad c_{01}-c_{11}=w_T\Delta q_2,\quad c_{01}-c_{00}=w_L\Delta q_1,\quad c_{10}-c_{11}=w_R\Delta q_1,
+\end{equation}
+whence $(w_B+w_T)\Delta q_2 = (c_{10}+c_{01})-(c_{00}+c_{11}) = (w_L+w_R)\Delta q_1$, together with the exact corner-skew and curl-ratio identities
+\begin{align}
+  c_{00} &= (1-\tau_B)c_B,\quad c_{10}=(1+\tau_B)c_B,\quad c_{01}=(1+\tau_T)c_T,\quad c_{11}=(1-\tau_T)c_T, \label{eq:corner_skew}\\
+  \Delta q_2 w_B &= 2\tau_B c_B,\qquad \Delta q_2 w_T = 2\tau_T c_T,\qquad
+  \Delta q_1 w_L = 2\tau_L c_L,\qquad \Delta q_1 w_R = 2\tau_R c_R. \label{eq:curl_ratios}
+\end{align}
+Note that $0\le\tau_e\le\frac{2\tau}{1+\tau^2}=\tanh(2J)$ uniformly on $[-1,1]^2$.
+
+Finally, applying the exact four-corner identities \texttt{four\_corner\_B1\_decomposition} and \texttt{four\_corner\_no\_cstar\_identity} (Lean~4.36.0) to $\cB_{\mathrm{cross}}^{\square} = \cB_{1,\mathrm{cross}}^{\square} + \cB_{2,\mathrm{cross}}^{\square}$ yields the exact No-$c_*$ Bregman--Langevin representation:
+\begin{equation}\label{eq:no_cstar_full}
+  \cB_{\mathrm{cross}}^{\square}
+  \;=\; \frac{1}{2}(C_H + C_V)\omega^2 + B_{1,\mathrm{off}} + B_{2,H} + B_{2,V},
+\end{equation}
+where $C_H := c_B\theta_B + c_T\theta_T$, $C_V := c_L\theta_L + c_R\theta_R$,
+\begin{align}
+  B_{1,\mathrm{off}} &:= -\frac{1}{2}\Delta q_2(w_B\theta_B g_B + w_T\theta_T g_T)(g_L+g_R)
+                         -\frac{1}{2}\Delta q_1(w_L\theta_L g_L + w_R\theta_R g_R)(g_B+g_T), \label{eq:B1_off}\\
+  B_{2,H} &:= \frac{1}{2}\big(X_B g_B^2 + X_T g_T^2\big), \qquad B_{2,V} := \frac{1}{2}\big(X_L g_L^2 + X_R g_R^2\big), \label{eq:B2_HV}
+\end{align}
+with exact edge Bregman--Langevin coefficients
+\begin{align}
+  X_B &:= (c_B-c_T)\theta_T + c_B\theta_T H_{\tau_B}(u_B,u_T) - c_B\tau_B\theta_B\cL(u_B), \label{eq:XB}\\
+  X_T &:= -(c_B-c_T)\theta_B + c_T\theta_B H_{-\tau_T}(u_T,u_B) + c_T\tau_T\theta_T\cL(u_T), \label{eq:XT}
+\end{align}
+and symmetrically for $X_L, X_R$ (swapping $(B,T)\leftrightarrow(L,R)$ and $t_1\leftrightarrow t_2$), where the dimensionless Bregman--Langevin kernel is
+\begin{equation}\label{eq:H_tau_def}
+  H_\tau(u,v) \;:=\; \frac{(1-\tau)e^{-v}\theta_1(u) + (1+\tau)e^v\theta_2(u)}{\sh(v)} - 1.
+\end{equation}
+Indeed, on edge $B$ we have $c_{00}\theta_{1,B}(c-a) + c_{10}\theta_{2,B}(d-b) = c_B\theta_T(1+H_{\tau_B}(u_B,u_T)) - c_B\theta_B(1+\tau_B\cL(u_B))$, and adding $c_B(\theta_B-\theta_T)+(c_B-c_T)\theta_T$ from \texttt{four\_corner\_no\_cstar\_identity} cancels $\pm c_B\theta_B$ and $\pm c_B\theta_T$ identically to give~\eqref{eq:XB}; identically for $X_T, X_L, X_R$.
+\end{proof}
+
+\section{Elementary Book Lemmas and Zero-Field Theorem (Proof of Theorem~\ref{thm:book})}\label{sec:book}
+
+We establish five self-contained elementary lemmas (Book Lemmas~A--E, zero computer assistance) and prove Theorem~\ref{thm:book}.
+
+\begin{lemma}[Book Lemma~A: Curl-Orthogonal Cauchy--Schwarz]\label{lem:A}
+Let $0\le x_B\le m_B$, $0\le x_T\le m_T$, and $m_L,m_R\ge 0$ satisfy $M:=m_B+m_T=m_L+m_R>0$. Let $g_B,g_T,g_L,g_R\in\R$ satisfy $g_T-g_B=g_R-g_L=\omega$. Then for every $b_1>0$,
+\[
+  (x_B g_B + x_T g_T)(g_L + g_R)
+  \;\le\; \left(1 + \frac{1}{2b_1}\right)(x_B g_B^2 + x_T g_T^2) + (m_L g_L^2 + m_R g_R^2) + \frac{b_1}{2}(x_B+x_T)\omega^2.
+\]
+\end{lemma}
+\begin{proof}
+Let $S:=x_B g_B+x_T g_T$, $X_H:=x_B+x_T\le M$, $A_H:=x_B g_B^2+x_T g_T^2$, $G_V:=m_L g_L+m_R g_R$, and $M_V:=m_L g_L^2+m_R g_R^2$. Using the identity $M(g_L+g_R) = 2G_V + (m_L-m_R)\omega$, we have $S(g_L+g_R) = \frac{2SG_V}{M} + \frac{m_L-m_R}{M}S\omega$. By Cauchy--Schwarz, $S^2\le X_H A_H \le M A_H$ and $G_V^2\le M M_V$ (\texttt{weighted\_pythagoras} in Lean~4.36.0), so $\frac{2SG_V}{M}\le A_H+M_V$. Since $|m_L-m_R|\le M$, AM--GM yields $\frac{|m_L-m_R|}{M}|S\omega|\le \sqrt{X_H A_H}|\omega|\le \frac{1}{2b_1}A_H + \frac{b_1}{2}X_H\omega^2$. Adding the two bounds proves Lemma~\ref{lem:A} (constructively verified in Lean~4.36.0 as \texttt{book\_lemma\_A\_half}).
+\end{proof}
+
+\begin{lemma}[Book Lemmas~B and~B': All-Positive Maclaurin Bounds]\label{lem:B}
+For every $u\in\R$ (with $u=0$ by continuity) and all $a,b>0$ with $m=\frac{a+b}{2}$ and $\theta=\theta(a,b)$:
+\begin{align}
+  |\cL(u)| &\;\le\; \frac{|u|}{3}, \qquad \cL(u)^2 \;\le\; \frac{\cosh u - \sh(u)}{3\,\sh(u)}, \label{eq:lemB1}\\
+  3\,\cL(u)^2 &\;\le\; \frac{\sinh(2u)}{2u} - \frac{u}{\tanh u} \;=\; \frac{m(a,b)\big(S(u)-1\big)}{\theta(a,b)}, \label{eq:lemB_surplus}\\
+  2\cL(u)^2 &\;\le\; \left(1 - \frac{\tanh u}{u}\right)\big(1 + |\cL(u)|\big), \label{eq:lemB2}\\
+  (b-a)^2 &\;\le\; 12\,m(a,b)\,\big(m(a,b) - \theta(a,b)\big). \label{eq:lemB3}
+\end{align}
+\end{lemma}
+\begin{proof}
+By evenness assume $u>0$.
+\emph{Proof of~\eqref{eq:lemB1}--\eqref{eq:lemB_surplus}:} First, $\cL'(x)=\frac{1}{x^2}-\frac{1}{\sinh^2 x} \le \frac{1}{3}$ for all $x\in\R$ because clearing $3x^2\sinh^2 x$ gives
+\[
+  x^2\sinh^2 x - 3\sinh^2 x + 3x^2 \;=\; \sum_{n=2}^\infty \frac{2^{2n-3}\big(2n(2n-1)-12\big)}{(2n)!}\,x^{2n} \;\ge\; 0,
+\]
+with every term nonnegative since $2n(2n-1)\ge 12$ for $n\ge 2$. Integrating over $[0,u]$ yields $0\le\cL(u)\le u/3$, and since $\frac{\cosh u - \sh(u)}{\sh(u)} = u\cL(u)$, multiplying by $\cL(u)$ gives $\cL(u)^2 \le \frac{u}{3}\cL(u) = \frac{\cosh u-\sh(u)}{3\sh(u)}$. For~\eqref{eq:lemB_surplus}, note that $m/\theta = u/\tanh u$ and $S(u)-1 = (\sinh^2 u - u^2)/u^2$, so
+\[
+  \frac{m(S(u)-1)}{\theta} \;=\; \frac{\sinh^2 u - u^2}{u\tanh u} \;=\; \frac{\sinh(2u)}{2u} - \frac{u}{\tanh u}.
+\]
+Since $\sinh^2 u - u^2 = \frac{1}{2}(\cosh(2u)-1)-u^2 = \sum_{n=2}^\infty \frac{2^{2n-1}}{(2n)!}u^{2n} \ge \frac{1}{3}u^4$ and $u/\tanh u \ge 1$, we obtain
+\[
+  \frac{\sinh^2 u - u^2}{u\tanh u} \;\ge\; \frac{u^4/3}{u\tanh u} \;=\; \frac{u^2}{3}\cdot\frac{u}{\tanh u} \;\ge\; \frac{u^2}{3} \;\ge\; 3\cL(u)^2.
+\]
+
+\emph{Proof of~\eqref{eq:lemB2}:} Setting $z:=2u>0$ and clearing $z^2(e^z-1)^2(e^z+1)$ reduces~\eqref{eq:lemB2} to $e^{2z}-(3z-2)e^z-(z+3) = \sum_{n=3}^\infty \frac{2^n-3n+2}{n!}z^n > 0$ (\texttt{maclaurin\_book\_lemma\_B\_prime} in Lean~4.36.0).
+
+\emph{Proof of~\eqref{eq:lemB3}:} Dividing by $ab$ reduces~\eqref{eq:lemB3} to
+\[
+  u\cosh(2u)+2u-\frac{3}{2}\sinh(2u) \;=\; \frac{1}{2}\sum_{k=2}^\infty \frac{2(k-1)}{(2k+1)!}\,(2u)^{2k+1} \;>\; 0
+\]
+(\texttt{maclaurin\_book\_lemma\_F\_edge} in Lean~4.36.0).
+\end{proof}
+
+\begin{lemma}[Book Lemma~C: Exact Second-Argument Bregman--Langevin Bound]\label{lem:C}
+For all $u,v\in\R$ and every $\tau\in(-1,1)$,
+\begin{equation}\label{eq:lemC}
+  H_\tau(u,v) \;\ge\; \tau\,\cL(v) - c_C(\tau)\,\tau^2, \qquad c_C(\tau) := \frac{1}{3(1-\tau^2)}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $\tilde a := (1-\tau)e^{-v}>0$, $\tilde b := (1+\tau)e^v>0$, and $\delta := \atanh\tau$. By concavity and $1$-homogeneity of $\theta$ on $\R_{>0}^2$,
+\[
+  (1-\tau)e^{-v}\theta_1(u) + (1+\tau)e^v\theta_2(u)
+  \;=\; \theta_1(e^{-u},e^u)\,\tilde a + \theta_2(e^{-u},e^u)\,\tilde b
+  \;\ge\; \theta(\tilde a,\tilde b) \;=\; \sqrt{1-\tau^2}\,\sh(v+\delta).
+\]
+Using $\sqrt{1-\tau^2}\sinh(v+\delta)=\sinh v + \tau\cosh v$ and dividing by $\sh(v)=\frac{\sinh v}{v}$ gives
+\[
+  H_\tau(u,v) \;\ge\; \frac{v}{v+\delta}(1+\tau\coth v) - 1 \;=\; \tau\,\cL(v) - \frac{\delta - \tau + \tau\delta\,\cL(v)}{v+\delta}.
+\]
+Since $\cL(-\delta) = -\cL(\delta) = -(\frac{1}{\tau}-\frac{1}{\delta}) = -\frac{\delta-\tau}{\tau\delta}$, the remainder is an exact difference quotient of $\cL$:
+\[
+  \frac{\delta - \tau + \tau\delta\,\cL(v)}{v+\delta} \;=\; \tau\delta\,\frac{\cL(v)-\cL(-\delta)}{v-(-\delta)} \;\le\; \tau\delta\sup_{\xi\in\R}\cL'(\xi) \;=\; \frac{\tau\delta}{3}.
+\]
+Because $\tau\delta = \sum_{k=0}^\infty \frac{\tau^{2k+2}}{2k+1} \le \frac{\tau^2}{1-\tau^2}$ for all $\tau\in(-1,1)$, this yields~\eqref{eq:lemC}.
+\end{proof}
+
+\begin{lemma}[Book Lemma~E: Exact First-Argument Bregman--Langevin Bound]\label{lem:E}
+For all $u,v\in\R$ and every $\tau\in[-\tfrac{1}{2},\tfrac{1}{2}]$,
+\begin{equation}\label{eq:lemE}
+  H_\tau(u,v) \;\ge\; \tau\,\cL(u) - c_E(\tau)\,\tau^2, \qquad c_E(\tau) := \frac{3}{4\sqrt{1-\tau^2}} \;\le\; \frac{3}{4(1-\tau^2)}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+By the symmetry $H_{-\tau}(u,v)=H_\tau(-u,-v)$ and $\cL(-u)=-\cL(u)$, assume $\tau\in(0,\tfrac{1}{2}]$. Set $a:=\cL(u)\in(-1,1)$, $\alpha:=\atanh a$, $\delta:=\atanh\tau$, and $w:=v-u\in\R$. Using $e^{-u}\theta_1(u)=\sh(u)\frac{1-a}{2}$ and $e^u\theta_2(u)=\sh(u)\frac{1+a}{2}$, we write
+\[
+  H_\tau(u,u+w)+1 = (1+\tau a)\,\frac{\sh(u)}{\sh(u+w)}\,\frac{\cosh(w+\alpha+\delta)}{\cosh(\alpha+\delta)},
+\]
+since $\frac{a+\tau}{1+\tau a}=\tanh(\alpha+\delta)$. Next, observe that for all $x\in\R$,
+\[
+  \frac{d}{dx}\atanh\cL(x) = \frac{\cL'(x)}{1-\cL(x)^2} \;\le\; \frac{1}{3},
+\]
+because $1-\cL(x)^2 = \frac{2}{x}\cL(x)+\cL'(x)$, so $3\cL'(x)\le 1-\cL(x)^2 \iff \cL'(x)\le \frac{\cL(x)}{x}$, which holds via the all-positive Maclaurin expansion $\frac{\cL(x)}{x}-\cL'(x) = \frac{1}{x^2\sinh^2 x}\sum_{n=2}^\infty \frac{2^{2n-1}(n-1)}{(2n)!}x^{2n}\ge 0$. Integrating from $u$ to $u+t$ gives $\cL(u+t)\le\tanh(\tfrac{t}{3}+\alpha)$ for $t\ge 0$ and the reverse for $t\le 0$; integrating from $0$ to $w$ yields
+\[
+  \ln\frac{\sh(u+w)}{\sh(u)} = \int_0^w \cL(u+t)\,dt \;\le\; \int_0^w \tanh\!\left(\frac{t}{3}+\alpha\right)dt = 3\ln\frac{\cosh(\tfrac{w}{3}+\alpha)}{\cosh\alpha} \qquad \forall w\in\R.
+\]
+Exponentiating, setting $s:=w/3$, $T:=\tanh s\in(-1,1)$, and cancelling $(1+\tau a)$ via $\frac{\cosh(3s+\alpha+\delta)}{\cosh(\alpha+\delta)} = \frac{\cosh(3s+\alpha)+\tau\sinh(3s+\alpha)}{\cosh\alpha(1+a\tau)}$ yields the exact rational lower bound
+\[
+  H_\tau(u,u+3s) - \tau a \;\ge\; \frac{1-a^2}{(1+aT)^3}\Big[(3+aT)T^2 + \tau\big(3+3aT+(1+a^2)T^2\big)T\Big] =: E(a,T,\tau).
+\]
+If $T\ge 0$, then $E(a,T,\tau)\ge 0$ trivially. Assume $T=-x$ with $x\in(0,1)$ and substitute $y:=\frac{x}{1-ax}\in(0,\frac{1}{1-a})$, which clears the denominator identically:
+\[
+  E(a,-x,\tau) = (1-a^2)\,f(y), \qquad f(y) := 3(1-\tau a)y^2 - 3\tau y + \big(2a-\tau(1+a^2)\big)y^3.
+\]
+\emph{Case 1:} $2a-\tau(1+a^2)\ge 0$. Dropping the nonnegative $y^3$ term gives $(1-a^2)f(y) \ge -(1-a^2)\frac{3\tau^2}{4(1-\tau a)} \ge -\frac{3\tau^2}{4\sqrt{1-\tau^2}}$, using $(1-\tau a)^2-(1-\tau^2)(1-a^2)=(a-\tau)^2\ge 0 \implies 1-\tau a\ge\sqrt{1-\tau^2}(1-a^2)$.
+
+\emph{Case 2:} $c:=\tau(1+a^2)-2a>0$. At $T=-1$ ($y=\frac{1}{1-a}$), $E(a,-1,\tau)=\frac{4(1-\tau)}{(1-a)^2}-(1+\tau a)$. Since $\frac{d}{da}[(1-a)^2(1+\tau a)] = (1-a)(-2+\tau-3\tau a) \le (1-a)(4\tau-2) \le 0$ for all $\tau\in(0,\tfrac{1}{2}]$ and $a\in[-1,1]$, we have $(1-a)^2(1+\tau a)\le 4(1-\tau)$, so $f(\frac{1}{1-a})\ge 0$. Since $f(0)=0$, $f'(0)=-3\tau<0$, and $f''(y)=6(1-\tau a)-6cy$ is decreasing, the unique minimum of $f$ on $[0,\frac{1}{1-a}]$ is the smaller root $y_*$ of $cy_*^2-2(1-\tau a)y_*+\tau=0$. Its discriminant is identically independent of $a$:
+\[
+  (1-\tau a)^2 - c\tau \;=\; (1-\tau a)^2 - \tau\big(\tau(1+a^2)-2a\big) \;\equiv\; 1-\tau^2.
+\]
+Hence $y_*=\frac{\tau}{(1-\tau a)+\sqrt{1-\tau^2}}$, and using $cy_*^2=2(1-\tau a)y_*-\tau$ gives
+\[
+  (1-a^2)f(y_*) = -\frac{\tau^2}{\sqrt{1-\tau^2}}\cdot\frac{(1-a^2)(r+2)}{(r+1)^2},
+  \qquad r := \frac{1-\tau a}{\sqrt{1-\tau^2}} \ge 1-a^2 > 0.
+\]
+Since $1-a^2\le\min(r,1)$ and $\min(r,1)\frac{r+2}{(r+1)^2}\le\frac{3}{4}$ for every $r>0$, we obtain $(1-a^2)f(y_*)\ge -\frac{3\tau^2}{4\sqrt{1-\tau^2}}$, completing the proof.
+\end{proof}
+
+\begin{lemma}[Book Lemma~D: Diagonal Lower Bound and Large-Field $m/\theta$ Amplification]\label{lem:D}
+Let $p(h):=\frac{1}{1+e^{-2h}}$ for $h\in\R$. Then for all $a,b>0$ and all $h\in\R$:
+\begin{align}
+  \Phi_{p(h)}(a,b) &\;\ge\; \left(\frac{1}{2} + \frac{1}{2}\sech h\right)\theta(a,b), \label{eq:lemD1}\\
+  \frac{m_{p(h)}(a,b)}{\theta(a,b)} &\;\ge\; \max\!\left(1,\; \frac{|h|}{2}\right)\sech^2(h). \label{eq:lemD2}
+\end{align}
+Moreover, at $p_\pm = \frac{1\pm\tau}{2}$ ($\tau=\tanh J\in(0,1)$) with $m=\frac{a+b}{2}$ and $u=\frac{1}{2}\ln(b/a)$,
+\begin{equation}\label{eq:lemD3}
+  \Phi_{p_\pm}(a,b) \;\ge\; \frac{1}{2}\theta(a,b) + \frac{1-\tau}{2}m(a,b) + \frac{3(1-\tau)}{2}\theta(a,b)\,\cL(u)^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $u=\frac{1}{2}\ln(b/a)$ and assume $h\ge 0$ by $(u,h)\mapsto(-u,-h)$. Since $m_{p(h)}/\theta = \frac{\cosh(u+h)}{\cosh h}\frac{u}{\sinh u}$ and $\Phi_{p(h)}/\theta = \frac{1}{2}+\frac{1}{2}\frac{\cosh(u+h)}{\cosh h}\frac{\sinh u}{u}$, \eqref{eq:lemD1} follows immediately from $\cosh(u+h)\ge 1$ and $\frac{\sinh u}{u}\ge 1$. For~\eqref{eq:lemD2}, divide by $\sech^2 h$:
+\[
+  \frac{m_{p(h)}/\theta}{\sech^2 h} = \frac{u\cosh(u+h)\cosh h}{\sinh u}.
+\]
+If $u\ge 0$, $\cosh(u+h)\ge\cosh u\cosh h$ gives $\ge \frac{u\cosh u}{\sinh u}\cosh^2 h \ge \cosh^2 h \ge \max(1,\frac{h}{2})$ (as $2\cosh^2 h \ge 1+\cosh(2h) > h$). If $u=-v<0$ ($v>0$), product-to-sum yields $\frac{v}{2\sinh v}(\cosh(2h-v)+\cosh v)$, which is $\ge\frac{v(1+\cosh v)}{2\sinh v} = \frac{v/2}{\tanh(v/2)}\ge 1$; furthermore, if $0<v\le h$ then $2h-v\ge h$ and $t\mapsto t/\sinh t$ is decreasing, so $\frac{v\cosh(2h-v)}{2\sinh v}\ge \frac{h}{2\tanh h} > \frac{h}{2}$, whereas if $v\ge h$ then $\frac{v\cosh v}{2\sinh v}=\frac{v}{2\tanh v}\ge \frac{h}{2\tanh h} > \frac{h}{2}$. Finally, for~\eqref{eq:lemD3}, $m_{p_\pm}(a,b) = m(1\pm\tau\tanh u) \ge (1-\tau)m$, so $\Phi_{p_\pm} \ge \frac{1}{2}\theta + \frac{1-\tau}{2}m + \frac{1-\tau}{2}m(S(u)-1)$, and applying~\eqref{eq:lemB_surplus} gives~\eqref{eq:lemD3}.
+\end{proof}
+
+\subsection{Exact Convex-Combination Bregman Cancellation and Proof of Theorem~\ref{thm:book}}
+
+The following proposition is the key 3D-curl bridge underlying both Theorem~\ref{thm:book} and Theorem~\ref{thm:allfield}: it eliminates the opposite edge's skew $\cL(u_T)$ identically on the branch $\theta_B\ge\theta_T$ and absorbs the $\omega\neq 0$ cross term via an exact Schur complement!
+
+\begin{proposition}[Exact Convex-Combination Bregman Cancellation and 3D Curl Schur Bound]\label{prop:schur}
+Fix any $(t_1,t_2)\in[-1,1]^2$, $J>0$ with $\tau_e\le\tfrac{1}{2}$ for all $e\in\{B,T,L,R\}$, and any curl-splitting fraction $\alpha_H\in(0,1)$. On the horizontal pair $\{B,T\}$, suppose $\theta_B\ge\theta_T$ and write $\lambda_0 := \theta_T/\theta_B \in [0,1]$. Define
+\begin{align}
+  \xi_B(\lambda_0,u_B) &:= \lambda_0(c_B-c_T) - (1-\lambda_0)c_B\tau_B\cL(u_B) - \lambda_0 c_B c_E(\tau_B)\tau_B^2, \label{eq:xiB}\\
+  \xi_T(\lambda_0,u_B) &:= -(c_B-c_T) - (1-\lambda_0)c_T\tau_T\cL(u_B) - c_T\big((1-\lambda_0)c_C(\tau_T)+\lambda_0 c_E(\tau_T)\big)\tau_T^2. \label{eq:xiT}
+\end{align}
+If $D_{\mathrm{Schur}}(\lambda_0,u_B) := (1-\alpha_H)(c_B+\lambda_0 c_T) + \xi_T(\lambda_0,u_B) > 0$ for all $\lambda_0\in[0,1]$, then for all $(g_B,g_T)\in\R^2$ with $\omega=g_T-g_B$ and all $u_B,u_T\in\R$:
+\begin{equation}\label{eq:schur_master}
+  X_B g_B^2 + X_T g_T^2 + (1-\alpha_H)C_H\omega^2
+  \;\ge\; \theta_B\left(\xi_B + \xi_T - \max_{\lambda_0\in\{0,1\}}\frac{\xi_T(\lambda_0,u_B)^2}{D_{\mathrm{Schur}}(\lambda_0,u_B)}\right)g_B^2.
+\end{equation}
+Symmetrically, on the branch $\theta_T\ge\theta_B$, the identical inequality holds with $(B,T)$ swapped and $\cL(u_T)$ negated (and identically on the vertical pair $\{L,R\}$ with fraction $\alpha_V\in(0,1)$).
+\end{proposition}
+\begin{proof}
+On edge $B$, Book Lemma~E~\eqref{eq:lemE} gives $H_{\tau_B}(u_B,u_T) \ge \tau_B\cL(u_B) - c_E(\tau_B)\tau_B^2$; substituting into~\eqref{eq:XB} yields $X_B \ge \theta_B\,\xi_B(\lambda_0,u_B)$. On edge $T$, taking the exact convex combination of Book Lemma~C~\eqref{eq:lemC} (weight $1-\lambda_0$) and Book Lemma~E~\eqref{eq:lemE} (weight $\lambda_0$) applied to $H_{-\tau_T}(u_T,u_B)$ yields
+\[
+  H_{-\tau_T}(u_T,u_B) \;\ge\; (1-\lambda_0)\big(-\tau_T\cL(u_B) - c_C(\tau_T)\tau_T^2\big)
+                                 + \lambda_0\big(-\tau_T\cL(u_T) - c_E(\tau_T)\tau_T^2\big).
+\]
+Multiplying by $c_T\theta_B$ and substituting into~\eqref{eq:XT}, the $\pm\lambda_0 c_T\tau_T\theta_B\cL(u_T)$ terms \emph{cancel identically} for every $\lambda_0\in[0,1]$ and every $u_B,u_T\in\R$, leaving $X_T \ge \theta_B\,\xi_T(\lambda_0,u_B)$ with zero dependence on $u_T$! Substituting $g_T=g_B+\omega$ into $\theta_B(\xi_B g_B^2 + \xi_T g_T^2 + (1-\alpha_H)(c_B+\lambda_0 c_T)\omega^2)$ and minimizing the positive-definite quadratic in $\omega$ gives the exact Schur complement $\theta_B(\xi_B+\xi_T - \xi_T^2/D_{\mathrm{Schur}})g_B^2$. Finally, because both $\xi_T(\lambda_0,u_B)$ and $D_{\mathrm{Schur}}(\lambda_0,u_B)>0$ are affine in $\lambda_0\in[0,1]$, the perspective function $(x,y)\mapsto x^2/y$ is jointly convex on $\R\times(0,\infty)$, so its maximum over $\lambda_0\in[0,1]$ is attained at an endpoint $\lambda_0\in\{0,1\}$. This proves~\eqref{eq:schur_master}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:book}]
+At zero external field ($h_1=h_2=0$, $t_1=t_2=0$), \eqref{eq:rat_corners}--\eqref{eq:curl_ratios} simplify to $w_e=2\Gamma$, $c_e=\Gamma$, $\Delta q_1=\Delta q_2=\tau$, $\tau_e=\tau$, and $p_B=p_L=\frac{1-\tau}{2}$, $p_T=p_R=\frac{1+\tau}{2}$. Dividing~\eqref{eq:4cyc_functional} by $2\Gamma$ normalizes $w_e=1$ and $c_e=\frac{1}{2}$ on all four edges. Set $A_H=\theta_B g_B^2+\theta_T g_T^2$, $A_V=\theta_L g_L^2+\theta_R g_R^2$, $M_H=m_B g_B^2+m_T g_T^2$, $M_V=m_L g_L^2+m_R g_R^2$, $X_H=\theta_B+\theta_T$, and $X_V=\theta_L+\theta_R$.
+
+Apply Proposition~\ref{prop:schur} with $\alpha_H=\alpha_V=\frac{1}{2}$ (valid for all $\tau\in(0,\tfrac{1}{4}]$ since $c_B=c_T=\frac{1}{2}$, $|\xi_T|\le \frac{1}{2}(\tau+c_E(\tau)\tau^2) \le \frac{1}{2}(0.25+0.049) < \frac{1}{4}=(1-\alpha_H)c_B$). On the branch $\theta_B\ge\theta_T$, \eqref{eq:xiB}--\eqref{eq:xiT} give
+\[
+  \xi_B + \xi_T \;=\; -(1-\lambda_0)\tau\cL(u_B) - \frac{1}{2}\Big(\lambda_0 c_E(\tau) + (1-\lambda_0)c_C(\tau) + \lambda_0 c_E(\tau)\Big)\tau^2
+  \;\ge\; -\tau|\cL(u_B)| - c_E(\tau)\tau^2,
+\]
+and the Schur penalty is bounded by $\frac{\xi_T^2}{D_{\mathrm{Schur}}} \le \frac{\frac{1}{4}(\tau+c_E\tau^2)^2}{\frac{1}{4}-\frac{1}{2}(\tau+c_E\tau^2)} = \frac{(1+c_E\tau)^2}{2(\frac{1}{2}-\tau-c_E\tau^2)}\tau^2$. Multiplying by $\frac{\lambda}{2}$ (from~\eqref{eq:B2_HV}), combining with the diagonal bound~\eqref{eq:lemD3} from Lemma~\ref{lem:D} on edge $B$, and completing the square in $|\cL(u_B)|$ gives
+\[
+  \frac{3(1-\tau)}{2}\cL(u_B)^2 - \frac{\lambda\tau}{2}|\cL(u_B)| \;\ge\; -\frac{(\lambda\tau)^2}{24(1-\tau)},
+\]
+leaving a total Bregman+Schur penalty of at most $\big(\frac{(\lambda\tau)^2}{24(1-\tau)} + (\frac{1}{2}c_E(\tau) + \frac{(1+c_E\tau)^2}{4(\frac{1}{2}-\tau-c_E\tau^2)})\lambda\tau^2\big)A_H$ (and symmetrically on $\theta_T\ge\theta_B$ and on $\{L,R\}$).
+
+Next, absorb the off-diagonal term $B_{1,\mathrm{off}}$ using the remaining free curl $\frac{\lambda}{8}(X_H+X_V)\omega^2$ ($\alpha=\frac{1}{2}$) via Book Lemma~A (Lemma~\ref{lem:A}) with $b_1=\frac{1}{2\tau}$:
+\[
+  \frac{\lambda}{8}(X_H+X_V)\omega^2 + \lambda B_{1,\mathrm{off}}
+  \;\ge\; -\frac{\lambda\tau}{2}(M_H+M_V) - \frac{\lambda\tau}{2}(1+\tau)(A_H+A_V).
+\]
+Finally, summing the remaining diagonal contribution $\frac{1}{2}(A_H+A_V)+\frac{1-\tau}{2}(M_H+M_V)$ with the $B_{1,\mathrm{off}}$ and Bregman+Schur bounds, and using $M_H\ge A_H$, $M_V\ge A_V$ (valid since $\frac{1-\tau-\lambda\tau}{2}\ge 0$ when $(\lambda+1)\tau\le 1$), yields
+\[
+  \frac{\cB_{\mathrm{diag}}^{\square} + \lambda\cB_{\mathrm{cross}}^{\square}}{\cA^{\square}}
+  \;\ge\; \frac{1}{2} + \frac{1-\tau-\lambda\tau}{2} - \frac{\lambda\tau}{2} - \frac{\lambda\tau^2}{2} - \frac{(\lambda\tau)^2}{24(1-\tau)}
+           - \left(\frac{c_E(\tau)}{2} + \frac{(1+c_E\tau)^2}{4(\frac{1}{2}-\tau-c_E\tau^2)}\right)\lambda\tau^2,
+\]
+which simplifies identically to~\eqref{eq:thm2_book}. For $\tau\to 0$ with $\lambda\tau\to\beta$, the right-hand side converges to $1-\beta-\frac{\beta^2}{24}$, whose unique positive root is $\sqrt{168}-12\approx 0.96148$.
+\end{proof}
+
+\section{Universal All-Field Curvature and Gap-Free 3D Curl Reduction (Proof of Theorem~\ref{thm:allfield})}\label{sec:allfield}
+
+To prove Theorem~\ref{thm:allfield} uniformly over the entire unbounded plane $(h_1,h_2)\in\R^2$ without grid-sampling gaps or singularities at $|h_k|\to\infty$, we combine Proposition~\ref{prop:schur} with an exact eight-line 3D curl absorption inequality and an algebraic $(1-t_k^2)$ compactification onto $[0,1]\times[-1,1]$.
+
+\subsection{Exact 8-Line 3D Curl Absorption and Singularity-Free Compactification}
+
+Fix $(t_1,t_2)\in[0,1]\times[-1,1]$ (covering all $[-1,1]^2$ by exact global spin-flip symmetry $(t_1,t_2)\leftrightarrow(-t_1,-t_2)$) and curl-splitting fractions $\alpha_H,\alpha_V\in(0,1)$. Suppose that for chosen rational parameters $g_H,g_V\in(0,\tfrac{1}{2}]$ and target $\kappa\ge 0$, every edge $e\in\{B,T,L,R\}$ satisfies the $1$-variable lower bound
+\begin{multline}\label{eq:edge_aB}
+  \frac{\Phi_{p_B}(u) - g_H m_{p_B}(u)}{\theta(u)}
+    - \mathrm{rem}_B^{\mathrm{Breg}} - \mathrm{schur}_B(u) \\
+    - \max\!\Big(0,\;\frac{\lambda}{2w_B}\big((c_B-c_T)+(c_B\tau_B+c_T\tau_T)\cL(u)\big)\Big) \;\ge\; a_H,
+\end{multline}
+for all $u\in\R$, with the analogous bounds $\ge a_H$ on edge $T$ (sign flipped on $\cL$) and $\ge a_V$ on edges $L,R$, where
+\[
+  \mathrm{rem}_B^{\mathrm{Breg}} := \frac{\lambda}{2w_B}\big(c_B c_E(\tau_B)\tau_B^2 + c_T c_E(\tau_T)\tau_T^2\big),
+  \qquad
+  \mathrm{schur}_B(u) := \frac{\lambda c_B}{2w_B}\max_{\lambda_0\in\{0,1\}}\frac{\big(\xi_T(\lambda_0,u)/c_B\big)^2}{D_{\mathrm{Schur}}(\lambda_0,u)/c_B}.
+\]
+Note that every coefficient $\frac{c_B-c_T}{w_B} = \frac{\tau(1+t_2)(t_1-t_2\tau)}{(1+t_1\tau)(1-t_2^2\tau^2)}$, $\frac{c_B\tau_B+c_T\tau_T}{w_B} = \frac{\tau(1+t_2)(1-t_1 t_2\tau)}{(1+t_1\tau)(1-t_2^2\tau^2)}$, $\frac{c_B}{w_B} = \frac{(1+t_2)(1-t_2\tau^2)}{2(1-t_2^2\tau^2)}$, and $\frac{c_T}{w_B} = \frac{(1+t_2)(1-t_1\tau)(1+t_2\tau^2)}{2(1+t_1\tau)(1-t_2^2\tau^2)}$ is a \emph{smooth, bounded rational function on the entire closed square $[-1,1]^2$} with zero singularities!
+
+\begin{proposition}[Exact 3D Curl Absorption and Opposite-Monotonicity Criterion]\label{prop:3dcurl}
+Assume $a_H>\kappa$, $a_V>\kappa$, and let $c_{mH}:=\min_{e\in\{B,T\}}\inf_{u\in\R}\frac{m_{p_e}(u)}{\theta(u)}$, $c_{mV}:=\min_{e\in\{L,R\}}\inf_{u\in\R}\frac{m_{p_e}(u)}{\theta(u)}$. Set $\tilde D_1 := (a_H-\kappa)+g_H c_{mH} > 0$, $\tilde D_2 := (a_V-\kappa)+g_V c_{mV} > 0$, and
+\begin{equation}\label{eq:eta_HV}
+  \eta_H \;:=\; 1 - \frac{\lambda\Delta q_2 \max(\tau_B,\tau_T)}{4\alpha_H\tilde D_1},
+  \qquad
+  \eta_V \;:=\; 1 - \frac{\lambda\Delta q_1 \max(\tau_L,\tau_R)}{4\alpha_V\tilde D_2}.
+\end{equation}
+Define $s_k:=\sqrt{1-t_k^2}$, $t_{kc}:=\frac{\tau}{1-t_k^2\tau^2}$ ($k=1,2$), the exact rescaled vertex ratios
+\begin{equation}\label{eq:rHV_res}
+  r_{HV}^{\mathrm{res}} := \left(\frac{1-|t_2|\tau}{1+|t_1|\tau}\right)^2,
+  \qquad
+  r_{VH}^{\mathrm{res}} := \left(\frac{1-|t_1|\tau}{1+|t_2|\tau}\right)^2,
+\end{equation}
+and the factored $m/\theta$ constants $c_H^{\mathrm{eff}} := \max\!\big(c_{mH}/s_1^2,\; \max(1,\frac{\max(0,|h_1|-J)}{2})\frac{1-\tau^2}{(1+|t_1|\tau)^2}\big)$ and $c_V^{\mathrm{eff}} := \max\!\big(c_{mV}/s_2^2,\; \max(1,\frac{\max(0,|h_2|-J)}{2})\frac{1-\tau^2}{(1+|t_2|\tau)^2}\big)$. If $\eta_H>0$, $\eta_V>0$, and for every $\hat r\in(0,\infty)$,
+\begin{equation}\label{eq:f1_f2}
+  f_1(\hat r) + f_2(\hat r) \;\le\; 2\sqrt{\eta_H\eta_V},
+\end{equation}
+where
+\begin{align}
+  f_1(\hat r) &:= \frac{\lambda s_2 t_{2c}}{\sqrt{\tilde D_1\Big[\frac{a_V-\kappa}{s_2^2}\hat r + g_V\max\big(c_V^{\mathrm{eff}}\hat r,\; r_{VH}^{\mathrm{res}} c_H^{\mathrm{eff}}\big)\Big]}} \qquad (\text{strictly decreasing in }\hat r), \label{eq:f1}\\
+  f_2(\hat r) &:= \frac{\lambda s_1 t_{1c}}{\sqrt{\tilde D_2\Big[\frac{a_H-\kappa}{s_1^2\hat r} + g_H\max\big(\frac{c_H^{\mathrm{eff}}}{\hat r},\; r_{HV}^{\mathrm{res}} c_V^{\mathrm{eff}}\big)\Big]}} \qquad (\text{strictly increasing in }\hat r), \label{eq:f2}
+\end{align}
+then $\Lambda_{\mathrm{4cyc}}(J,\lambda;h_1,h_2) \ge \kappa$.
+\end{proposition}
+\begin{proof}
+After applying Proposition~\ref{prop:schur} and~\eqref{eq:edge_aB} on all four edges, what remains of $\cB_{\mathrm{diag}}^{\square}+\lambda\cB_{\mathrm{cross}}^{\square}-\kappa\cA^{\square}$ is at least
+\[
+  \cQ \;=\; W_H + W_V + \frac{\lambda}{2}(\alpha_H C_H + \alpha_V C_V)\omega^2 + \lambda B_{1,\mathrm{off}},
+\]
+where $P_e := (a_H-\kappa)w_e\theta_e + g_H w_e m_{p_e}$ for $e\in\{B,T\}$ (and with $a_V,g_V$ for $e\in\{L,R\}$), $W_H := P_B g_B^2 + P_T g_T^2$, $W_V := P_L g_L^2 + P_R g_R^2$, $P_H := P_B+P_T$, and $P_V := P_L+P_R$.
+\begin{enumerate}
+  \item \emph{Cauchy--Schwarz on weighted edge sums:} Setting $S_H := \frac{(w_B\theta_B)^2}{P_B} + \frac{(w_T\theta_T)^2}{P_T}$ and $S_V := \frac{(w_L\theta_L)^2}{P_L} + \frac{(w_R\theta_R)^2}{P_R}$, Cauchy--Schwarz yields $|w_B\theta_B g_B + w_T\theta_T g_T|\le\sqrt{S_H W_H}$ and $|w_L\theta_L g_L + w_R\theta_R g_R|\le\sqrt{S_V W_V}$.
+  \item \emph{$P$-orthogonal gradient-sum identity:} Defining $\hat y := \frac{P_L g_L + P_R g_R}{P_V}$, we have $W_V = P_V\hat y^2 + \frac{P_L P_R}{P_V}\omega^2 \ge P_V\hat y^2$ (\texttt{weighted\_pythagoras}) and the exact identity $g_L+g_R = 2\hat y + \frac{P_L-P_R}{P_V}\omega$. Since $|\frac{P_L-P_R}{P_V}|\le 1$, it follows that
+  \[
+    |g_L + g_R| \;\le\; \frac{2}{\sqrt{P_V}}\sqrt{W_V} + |\omega|,
+    \qquad\text{and symmetrically}\qquad
+    |g_B + g_T| \;\le\; \frac{2}{\sqrt{P_H}}\sqrt{W_H} + |\omega|.
+  \]
+  \item \emph{Exact free-curl absorption:} Substituting Steps~1--2 into~\eqref{eq:B1_off} gives
+  \begin{multline*}
+    \lambda|B_{1,\mathrm{off}}|
+    \;\le\; \lambda\left(\Delta q_2\sqrt{\frac{S_H}{P_V}} + \Delta q_1\sqrt{\frac{S_V}{P_H}}\right)\sqrt{W_H W_V} \\
+    + \frac{\lambda}{2}\Delta q_2\sqrt{S_H W_H}\,|\omega|
+    + \frac{\lambda}{2}\Delta q_1\sqrt{S_V W_V}\,|\omega|.
+  \end{multline*}
+  Absorbing the two $|\omega|$ terms into $\frac{\lambda}{2}(\alpha_H C_H + \alpha_V C_V)\omega^2$ via AM--GM costs $\frac{\lambda\Delta q_2^2 S_H}{8\alpha_H C_H} W_H + \frac{\lambda\Delta q_1^2 S_V}{8\alpha_V C_V} W_V$. Using the exact curl-ratio identity~\eqref{eq:curl_ratios} ($\Delta q_2 w_B = 2\tau_B c_B$, $\Delta q_2 w_T = 2\tau_T c_T$) and $P_e\ge\tilde D_1 w_e\theta_e$ ($e\in\{B,T\}$), we compute
+  \[
+    \frac{\lambda\Delta q_2^2 S_H}{8\alpha_H C_H}
+    = \frac{\lambda\Delta q_2}{8\alpha_H C_H}\left(2\tau_B c_B\theta_B\frac{w_B\theta_B}{P_B} + 2\tau_T c_T\theta_T\frac{w_T\theta_T}{P_T}\right)
+    \;\le\; \frac{\lambda\Delta q_2\max(\tau_B,\tau_T)}{4\alpha_H\tilde D_1},
+  \]
+  and symmetrically for $V$, leaving $\eta_H W_H + \eta_V W_V \ge 2\sqrt{\eta_H\eta_V}\sqrt{W_H W_V}$!
+  \item \emph{Exact $(1-t_k^2)$ rescaling and algebraic cancellation of $s_1,s_2$:} Set $M_H^\theta := w_B\theta_B+w_T\theta_T$, $M_V^\theta := w_L\theta_L+w_R\theta_R$, $M_H := w_B m_{p_B}+w_T m_{p_T}$, and $M_V := w_L m_{p_L}+w_R m_{p_R}$. Expanding $M_H = w_B(1-p_B)a + w_B p_B b + w_T(1-p_T)c + w_T p_T d$ and $M_V = w_L(1-p_L)a + w_R(1-p_R)b + w_L p_L c + w_R p_R d$ using~\eqref{eq:rat_edges} and $1-p_B = \frac{(1+\tau)(1-t_1)}{2(1-t_1\tau)}$, $p_B = \frac{(1-\tau)(1+t_1)}{2(1-t_1\tau)}$ (and analogously for $T,L,R$), the exact vertex-wise ratios of $s_2^2 M_H = (1-t_2^2)M_H$ to $s_1^2 M_V = (1-t_1^2)M_V$ are
+  \begin{align*}
+    \frac{s_2^2 w_B(1-p_B)}{s_1^2 w_L(1-p_L)} &= \left(\frac{1-t_2\tau}{1-t_1\tau}\right)^2, &
+    \frac{s_2^2 w_B p_B}{s_1^2 w_R(1-p_R)} &= \left(\frac{1+t_2\tau}{1-t_1\tau}\right)^2, \\
+    \frac{s_2^2 w_T(1-p_T)}{s_1^2 w_L p_L} &= \left(\frac{1-t_2\tau}{1+t_1\tau}\right)^2, &
+    \frac{s_2^2 w_T p_T}{s_1^2 w_R p_R} &= \left(\frac{1+t_2\tau}{1+t_1\tau}\right)^2.
+  \end{align*}
+  Since $a,b,c,d>0$ and all four ratios lie in $\big[\big(\frac{1-|t_2|\tau}{1+|t_1|\tau}\big)^2,\big(\frac{1+|t_2|\tau}{1-|t_1|\tau}\big)^2\big]$, their weighted average satisfies
+  \[
+    \frac{s_2^2 M_H}{s_1^2 M_V} \;\in\; \left[\left(\frac{1-|t_2|\tau}{1+|t_1|\tau}\right)^2,\; \left(\frac{1+|t_2|\tau}{1-|t_1|\tau}\right)^2\right],
+  \]
+  hence $s_2^2 M_H \ge r_{HV}^{\mathrm{res}} s_1^2 M_V$ and $s_1^2 M_V \ge r_{VH}^{\mathrm{res}} s_2^2 M_H$ identically on $[-1,1]^2$! Moreover, Lemma~\ref{lem:D}~\eqref{eq:lemD2} gives $4p_e(1-p_e) = \frac{1-\tau^2}{(1\pm t_k\tau)^2}s_k^2$, so $c_{mH}\ge c_H^{\mathrm{eff}} s_1^2$ and $c_{mV}\ge c_V^{\mathrm{eff}} s_2^2$ pointwise. Setting $\hat r := M_V^\theta / M_H^\theta \in (0,\infty)$, using $S_H\le M_H^\theta/\tilde D_1$, $S_V\le M_V^\theta/\tilde D_2$, $\Delta q_2 = s_2^2 t_{2c}$, $\Delta q_1 = s_1^2 t_{1c}$, and cancelling $s_1$ in $\Delta q_2\sqrt{S_H/P_V}$ and $s_2$ in $\Delta q_1\sqrt{S_V/P_H}$ identically yields $\lambda\Delta q_2\sqrt{S_H/P_V}\le f_1(\hat r)$ and $\lambda\Delta q_1\sqrt{S_V/P_H}\le f_2(\hat r)$. Thus~\eqref{eq:f1_f2} implies $\cQ\ge 0$.
+\end{enumerate}
+\end{proof}
+
+\subsection{Full-Range \texorpdfstring{$(\beta_{\mathrm{eff}},\tau)$}{(beta, tau)} Interval Certification and Proof of Theorem~\ref{thm:allfield} and Corollary~\ref{cor:cw_uniform}}
+
+To certify \emph{entire continuous coupling ranges} $\tau\in(0,\tau_0]$ down to $\tau\to 0^+$ (covering arbitrary heterogeneous couplings and all system sizes $n\ge N_0$ simultaneously without assuming monotonicity in $J$), we parameterize Proposition~\ref{prop:3dcurl} by $(\beta_{\mathrm{eff}},\tau):=(\lambda\tau,\tau)$ and apply two exact algebraic factorizations (both constructively verified in Lean~4.36.0):
+\begin{enumerate}
+  \item \textbf{$\tau$-factored Schur identity (eliminating the $1/\tau$ singularity as $\tau\to 0^+$):} Writing $\tau_e = \tau\tilde\tau_e$ with $\tilde\tau_B = \frac{1-t_2}{1-t_2\tau^2}$, $\tilde\tau_T = \frac{1+t_2}{1+t_2\tau^2}$ (and symmetrically for $L,R$), the corner ratio excess factors an exact power of $\tau$ (\texttt{schur\_delta\_TB\_identity}):
+  \begin{equation}\label{eq:schur_delta}
+    \frac{c_T}{c_B} - 1 \;=\; \tau\,\delta_{TB}(t_1,t_2,\tau), \qquad
+    \delta_{TB}(t_1,t_2,\tau) \;:=\; \frac{2(t_2\tau - t_1)}{(1+t_1\tau)(1-t_2\tau^2)}
+  \end{equation}
+  (and symmetrically for $c_B/c_T$, $c_R/c_L$, $c_L/c_R$). Consequently $\xi_T(\lambda_0,u)/c_B = \tau\,\tilde\xi_T(\lambda_0,u)$ with $\tilde\xi_T = O(1)$ uniformly down to $\tau=0$, and the Schur penalty scales as $\frac{\lambda c_B}{2w_B}\frac{\tau^2\tilde\xi_T^2}{D_{\mathrm{Schur}}/c_B} = \frac{1}{2}\beta_{\mathrm{eff}}\tau\frac{c_B}{w_B}\frac{\tilde\xi_T^2}{D_{\mathrm{Schur}}/c_B} = O(\beta_{\mathrm{eff}}\tau)$, remaining completely regular at $\tau=0$! Likewise, $\mathrm{rem}_B^{\mathrm{Breg}} = \frac{1}{2}\beta_{\mathrm{eff}}\tau\big(\frac{c_B}{w_B}c_E(\tau_B)\tilde\tau_B^2 + \frac{c_T}{w_B}c_E(\tau_T)\tilde\tau_T^2\big) = O(\beta_{\mathrm{eff}}\tau)$.
+  \item \textbf{Exact skew factorizations (eliminating interval wrapping at $|t_k|=1$):} Setting $u_H:=t_1-t_2\tau$ and $b_{12}:=1-t_1t_2\tau$, the identities (\texttt{skew\_diff\_minus\_identity}, \texttt{skew\_diff\_plus\_identity})
+  \begin{equation}\label{eq:skew_factor}
+    b_{12} - u_H = (1-t_1)(1+t_2\tau) \;\ge\; 0, \qquad
+    b_{12} + u_H = (1+t_1)(1-t_2\tau) \;\ge\; 0
+  \end{equation}
+  imply $k_{H,1}\ge k_{H,0}$ everywhere on $[0,1]\times[-1,1]\times[0,1)$ and rewrite the skew penalty in three algebraically identical forms:
+  \begin{equation}\label{eq:three_forms}
+    k_0 + k_1\cL(u) \;=\; -(k_1-k_0) + k_1\big(1+\cL(u)\big) \;=\; (k_1+k_0) - k_1\big(1-\cL(u)\big).
+  \end{equation}
+  Taking the minimum of the interval upper bounds of all three forms eliminates all wrapping near $t_1=1$ ($u\to -\infty$, $\cL\to -1$) and $t_1=-1$ ($u\to +\infty$, $\cL\to +1$) across arbitrary $\tau$-intervals $[\tau_{\mathrm{lo}},\tau_{\mathrm{hi}}]$.
+\end{enumerate}
+
+\begin{proof}[Proof of Theorem~\ref{thm:allfield}]
+We verify the hypotheses of Theorem~\ref{thm:4cycle} by enclosing Proposition~\ref{prop:3dcurl} over $(t_1,t_2,\tau)\in[0,1]\times[-1,1]\times(0,\tau_0]$ in our AST-audited zero-float certifier \texttt{src/certify\_ising\_4cycle.py}. Every step is auditable directly from the following explicit enclosure rules:
+\begin{itemize}
+  \item \textbf{Fractional weight assignment (zero monotonicity assumption needed):}
+  In part~(a) ($\max_i\deg_G(i)\le d$, $\max_{ij}\tanh|J_{ij}|\le\tau_0$), set $\alpha_{ij}:=d^{-1}$ for every $\{i,j\}\in E$, so $\sum_{j\neq i}\alpha_{ij}\le 1$, $\lambda_{ij}=d$ is constant, and $(\beta_{\mathrm{eff}},\tau)=(d\tau,\tau)$ with $\tau\in(0,\tau_0]$.
+  In part~(b) ($D_{\tanh}(J)\le\beta_0$, $\max_{ij}\tanh|J_{ij}|\le\tau_0$), set $\alpha_{ij}:=\frac{\tanh|J_{ij}|}{\beta_0}$ for every $\{i,j\}\in E$ with $J_{ij}\neq 0$. Then $\sum_{j\neq i}\alpha_{ij} = \frac{1}{\beta_0}\sum_{j\neq i}\tanh|J_{ij}| \le \frac{D_{\tanh}(J)}{\beta_0}\le 1$, and on \emph{every} edge $\{i,j\}$ the product $\lambda_{ij}\tau_{ij} = \alpha_{ij}^{-1}\tanh|J_{ij}| \equiv \beta_0$ is identically constant regardless of coupling heterogeneity, while $\tau_{ij}\in(0,\tau_0]$. In both cases, $\kappa_0\le 0.005 < \frac{1}{2}=\kappa_{\mathrm{rem}}$.
+  \item \textbf{Explicit $(t_1,t_2,\tau)$ box enclosures:} Partition $(0,\tau_0]$ into $K$ subintervals $[\tau_m,\tau_{m+1}]$ ($\tau_0'=0<\tau_1<\dots<\tau_K=\tau_0$) and run an adaptive quadtree on $[0,1]\times[-1,1]$. On each box $[t_{1,\mathrm{lo}},t_{1,\mathrm{hi}}]\times[t_{2,\mathrm{lo}},t_{2,\mathrm{hi}}]\times[\tau_{\mathrm{lo}},\tau_{\mathrm{hi}}]$:
+  (i) $p_B(t_1,\tau)=\frac{(1-\tau)(1+t_1)}{2(1-t_1\tau)}$ satisfies $\partial_{t_1}p_B>0$ and $\partial_\tau p_B\le 0$, giving exact endpoints $[p_B(t_{1,\mathrm{lo}},\tau_{\mathrm{hi}}),p_B(t_{1,\mathrm{hi}},\tau_{\mathrm{lo}})]$, and $p_T(t_1,\tau)=\frac{(1+\tau)(1+t_1)}{2(1+t_1\tau)}$ satisfies $\partial_{t_1}p_T>0$, $\partial_\tau p_T\ge 0$, giving $[p_T(t_{1,\mathrm{lo}},\tau_{\mathrm{lo}}),p_T(t_{1,\mathrm{hi}},\tau_{\mathrm{hi}})]$ (and identically for $p_L,p_R$);
+  (ii) all rational edge ratios, $\delta_{TB}$, $k_0,k_1$, $k_1-k_0$, $k_1+k_0$, and $\mathrm{rem}^{\mathrm{Breg}}$ are enclosed by standard interval arithmetic (\texttt{iv\_mul}, \texttt{iv\_div\_pos}) using~\eqref{eq:schur_delta}--\eqref{eq:skew_factor};
+  (iii) $c_H^{\mathrm{eff}},c_V^{\mathrm{eff}}$ use $J\le J_{\mathrm{hi}}:=\mathrm{atanh}_{\mathrm{ub}}(\tau_{\mathrm{hi}})$ and $|h_1|\ge\mathrm{atanh}_{\mathrm{lb}}(t_{1,\mathrm{lo}})$.
+  \item \textbf{All $u\in\R$ including complete $|u|\ge 8$ tails of~\eqref{eq:edge_aB}:} On $[-8,8]$, $64$ subintervals $[u_k,u_{k+1}]$ of width $\frac{1}{4}$ (never straddling $0$) yield exact monotone endpoint enclosures of $\sh(u), S(u), e^{\pm u}, \cL(u)$, and hence of every term of~\eqref{eq:edge_aB}. On the negative tail $u\le -8$: since $S(u)\ge S(8)$, $\cL(u)\in[-1,-\cL(8)]$, and $\frac{m_p(u)}{\theta(u)} = \frac{(1-p)e^{-u}+pe^u}{\sinh(|u|)/|u|} \ge \frac{(1-p)e^{|u|}}{e^{|u|}/(2|u|)} = 2|u|(1-p)\ge 16(1-p_{\mathrm{hi}})$, the \emph{complete} edge functional~\eqref{eq:edge_aB} is lower-bounded by
+  \[
+    \frac{1}{2} + \left(\frac{1}{2}S(8)-\gamma\right)\cdot 16(1-p_{\mathrm{hi}}) - \mathrm{rem}^{\mathrm{Breg}}_{\mathrm{hi}} - \mathrm{schur}\big([-1,-\cL(8)]\big) - \mathrm{pen}\big([-1,-\cL(8)]\big),
+  \]
+  where $\mathrm{schur}(I)$ maximizes over $\lambda_0\in\{0,1\}$ and $\cL\in I$, and $\mathrm{pen}(I)$ takes the minimum of the three forms~\eqref{eq:three_forms} over $\cL\in I$. Symmetrically, on $u\ge +8$, $\frac{m_p(u)}{\theta(u)}\ge 16 p_{\mathrm{lo}}$ and $\cL(u)\in[\cL(8),1]$, bounding every term of~\eqref{eq:edge_aB} explicitly.
+  \item \textbf{All $\hat r\in(0,\infty)$:} By opposite monotonicity of $f_1$ (decreasing) and $f_2$ (increasing), $\sup_{\hat r\in[r_a,r_b]}(f_1(\hat r)+f_2(\hat r))\le f_1(r_a)+f_2(r_b)$ on every cell of a finite geometric partition of $[0,\infty]$ (including boundary boxes $|t_k|=1$ via the $s_1,s_2$ cancellation in~\eqref{eq:f1}--\eqref{eq:f2}).
+  \item \textbf{Zero black-box transcendentals and rounding control:} An AST test (\texttt{test\_theorem3\_\allowbreak zero\_transcendentals\_\allowbreak in\_box\_loop}) verifies that the Theorem~\ref{thm:allfield} box certifier makes \emph{zero} calls to \texttt{exp}, \texttt{ln}, or \texttt{tanh}. The $65$ grid nodes $u_k=k/4$ are bracketed once at startup using a $120$-term exact \texttt{Fraction} Taylor polynomial for $\exp(\pm u_k),\exp(\pm 2u_k)$ with explicit Lagrange remainder $< 5\cdot 10^7\cdot 16^{121}/121! < 10^{-55}$; $\mathrm{atanh}_{\mathrm{lb}}(t)$ is a $60$-term partial sum of the all-positive Maclaurin series $\sum t^{2m+1}/(2m+1)$; and $\mathrm{atanh}_{\mathrm{ub}}(\tau)$ adds the exact geometric tail $\tau^{81}/(81(1-\tau^2))$. Every operation inside the box loop is $+,-,\times,\div,\sqrt{\cdot}$ in $50$-digit \texttt{Decimal} arithmetic (correctly rounded to $\le 0.5\times 10^{-49}$ relative error per operation; with $<500$ operations per box on operands bounded in $[10^{-10},10^6]$, cumulative rounding error is $<10^{-40}$), and every inequality is verified with an explicit conservative guard margin $D_{\mathrm{guard}} = 10^{-30}$—ten orders of magnitude above the worst-case rounding budget.
+\end{itemize}
+All $12$ full-range regimes in Table~\ref{tab:cert_allR2} terminate with $100\%$ certified leaf boxes ($44{,}187$ boxes total), yielding canonical certificate hash
+\begin{center}
+  {\footnotesize\texttt{CERT\_SHA256 = 868b71a8b898c54e40ed187c90e3a87b885fda5b4304bf1958ae99ca90d89a73}.}
+\end{center}
+Applying Theorem~\ref{thm:4cycle} completes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:cw_uniform}]
+For $\CW_{n,\beta}$ ($J_{ij}=\pm\beta/n$, degree $d=n-1$), $D_{\tanh}=(n-1)\tanh(\beta/n)<\beta$ and $\tau=\tanh(\beta/n)$.
+\emph{Part (i) (all $n\ge 2$, $\beta\in[0,0.640]$):}
+\begin{itemize}
+  \item $n\in\{2,3,4\}$: $D_{\tanh}\le 3\tanh(0.640/4)=3\tanh(0.16)<0.476<0.50$, so~\cite{EHMT2017} gives $\kappa_{\EM}\ge 1-2D_{\tanh}>0.048>0.002$;
+  \item $n=5,7,9$: $\Delta=n-1\in\{4,6,8\}$ and $|J_{ij}|\le 0.640/n\in\{0.128,0.0914,0.0711\}$, covered by Theorem~\ref{thm:allfield}(a) ($\Delta\le 4,6,8$);
+  \item $n=6,8$: $\Delta\in\{5,7\}$ and $\tau\le\tanh(0.640/n)<0.1063,0.0799$, covered by the two fixed-$\lambda$ bridge entries in Table~\ref{tab:cert_allR2};
+  \item $n\in\{10,11,12\}$: $D_{\tanh}\le 11\tanh(0.640/12)<0.587$ and $\tau\le\tanh(0.064)<0.0640$, covered by Table~\ref{tab:cert_allR2};
+  \item $n\in\{13,\dots,22\}$: $D_{\tanh}\le 21\tanh(0.640/22)<0.612$ and $\tau\le\tanh(0.640/13)<0.0493$, covered by Table~\ref{tab:cert_allR2};
+  \item $n\ge 23$: $D_{\tanh}<0.640$ and $\tau\le\tanh(0.640/23)<0.0280$, covered by Theorem~\ref{thm:allfield}(b) $(\beta_0,\tau_0)=(0.640,0.0280)$.
+\end{itemize}
+\emph{Part (ii):} For $n\ge 100$ and $\beta\le 0.700$, $\tau\le\tanh(0.007)<0.0070$; for $n\ge 284$ and $\beta\le 0.710$, $\tau\le\tanh(0.710/284)<0.0025$; for $n\ge 894$ and $\beta\le 0.715$, $\tau\le\tanh(0.715/894)<0.0008$; each falls directly under Theorem~\ref{thm:allfield}(b). Every boundary inequality is asserted to $80$ digits in \texttt{src/certify\_ising\_4cycle.py}. Functional inequalities follow from~\cite{ErbarMaas2012}.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Complete AST-audited zero-float, zero-transcendental-in-loop full-range interval-certified table (Theorem~\ref{thm:allfield} and Corollary~\ref{cor:cw_uniform}, \texttt{data/certificate.json}, \texttt{CERT\_SHA256 = 868b71a8b8...9a73}). Every entry certifies the entire continuous interval $\tau\in(0,\tau_0]$, all $(h_1,h_2)\in\R^2$, all $u\in\R$ (64 monotone intervals + full $|u|\ge 8$ tails), all 3D curl $\omega\in\R$, and all $\hat r\in(0,\infty)$.}
+\label{tab:cert_allR2}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Regime & Mode & Parameter & Certified $\tau\in(0,\tau_0]$ & Slices & $\kappa_{\EM}\ge\kappa_0$ & Leaf Boxes \\
+\midrule
+$\Delta\le 4$ ($2\mathrm{D}$ $\Z^2$, $|J_{ij}|\le 0.128$) & fixed $\lambda$ & $d=4$ & $(0, 0.1274]$ & $6$ & $\mathbf{0.002}$ & $8{,}151$ \\
+$\Delta\le 6$ ($3\mathrm{D}$ $\Z^3$, $|J_{ij}|\le 0.093$) & fixed $\lambda$ & $d=6$ & $(0, 0.0928]$ & $3$ & $\mathbf{0.005}$ & $4{,}245$ \\
+$\Delta\le 8$ ($4\mathrm{D}$ $\Z^4$, $|J_{ij}|\le 0.074$) & fixed $\lambda$ & $d=8$ & $(0, 0.0739]$ & $4$ & $\mathbf{0.002}$ & $6{,}071$ \\
+$\Delta\le 12$ ($6\mathrm{D}$ $\Z^6$, $|J_{ij}|\le 0.052$) & fixed $\lambda$ & $d=12$ & $(0, 0.0520]$ & $3$ & $\mathbf{0.002}$ & $4{,}131$ \\
+\midrule
+CW bridge $n=6$ ($\beta\le 0.640$) & fixed $\lambda$ & $d=5$ & $(0, 0.1063]$ & $3$ & $\mathbf{0.002}$ & $2{,}955$ \\
+CW bridge $n=8$ ($\beta\le 0.640$) & fixed $\lambda$ & $d=7$ & $(0, 0.0799]$ & $3$ & $\mathbf{0.002}$ & $948$ \\
+CW bridge $n=10..12$ ($\beta\le 0.640$) & fixed $\beta_0$ & $0.587$ & $(0, 0.0640]$ & $3$ & $\mathbf{0.002}$ & $1{,}824$ \\
+CW bridge $n=13..22$ ($\beta\le 0.640$) & fixed $\beta_0$ & $0.612$ & $(0, 0.0493]$ & $3$ & $\mathbf{0.002}$ & $1{,}740$ \\
+\midrule
+General $D_{\tanh}\le 0.640$ (CW all $n\ge 23$) & fixed $\beta_0$ & $0.640$ & $(0, 0.0280]$ & $2$ & $\mathbf{0.002}$ & $907$ \\
+General $D_{\tanh}\le 0.700$ (CW all $n\ge 100$) & fixed $\beta_0$ & $0.700$ & $(0, 0.0070]$ & $3$ & $\mathbf{0.002}$ & $6{,}183$ \\
+General $D_{\tanh}\le 0.710$ (CW all $n\ge 284$) & fixed $\beta_0$ & $0.710$ & $(0, 0.0025]$ & $2$ & $\mathbf{0.001}$ & $4{,}141$ \\
+General $D_{\tanh}\le 0.715$ (CW all $n\ge 894$) & fixed $\beta_0$ & $0.715$ & $(0, 0.0008]$ & $1$ & $\mathbf{0.001}$ & $2{,}891$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{figures/fig2_lattice_thresholds.pdf}
+  \caption{Comparison of all-external-field entropic Ricci curvature coupling thresholds $D_{\tanh}$ across bounded-degree Ising lattices ($\Delta=4,6,8,12$) and large-$n$ Curie--Weiss ($n\ge 100$, $n\ge 894$): EHMT~(2017) benchmark ($0.50$, purple), our rigorous full-range interval-certified Theorem~\ref{thm:allfield} / Corollary~\ref{cor:cw_uniform} lower bounds (green), and the exploratory numerical exact four-cycle all-field envelope of Section~\ref{sec:exploration} (blue), against Dobrushin uniqueness ($D_{\tanh}=1$) and Fathi--Maas~(2016) ($\beta\approx 0.2836$).}
+  \label{fig:thresholds}
+\end{figure}
+
+\section{Parameter-Free Uniform-Measure Upper Bound and Critical Collapse (Proof of Theorem~\ref{thm:collapse})}\label{sec:collapse}
+
+We now turn to the exact upper bound on $\kappa_{\EM}(\CW_{n,\beta})$ across all $\beta\ge 0$, proving Theorem~\ref{thm:collapse} purely analytically (zero computer assistance).
+
+\begin{proof}[Proof of Theorem~\ref{thm:collapse}]
+Consider the ferromagnetic Curie--Weiss model $\CW_{n,\beta}$ on $\Omega=\{-1,+1\}^n$ with $J:=\beta/n$ for all $i\neq j$ and $h^{\mathrm{ext}}=0$, so $H(\sigma)=-\frac{\beta}{2n}\sum_{i\neq j}\sigma_i\sigma_j$ and $\pi_\beta(\sigma)=Z^{-1}e^{-H(\sigma)}$. Choose the single parameter-free test pair
+\begin{equation}\label{eq:test_pair}
+  \rho(\sigma) := \pi_\beta(\sigma)^{-1} = Z\,e^{H(\sigma)}
+  \quad (\text{uniform }\mu\equiv 1\text{ on }\Omega),
+  \qquad
+  \psi(\sigma) := \sum_{i=1}^n \sigma_i.
+\end{equation}
+Since $\nabla_i\psi(\sigma)=-2\sigma_i$, every edge gradient satisfies $(\nabla_i\psi)^2 = 4$ and, on every four-cycle $\{i,j\}$, the directed edge gradients are constant: $g_B=g_T=g_L=g_R=2$ (so $\omega=0$ identically!). Moreover, by homogeneity of $\cA$ and $\cB$ in $\rho$, we may drop the overall constant $Z$ and set $\rho(\sigma)=e^{H(\sigma)}$, so $\pi_\beta(\sigma)\rho(\sigma)=1$ everywhere.
+
+\medskip\noindent\textbf{Step 1: Exact 1D Rademacher reduction of $\cA$ and $\cB_{\mathrm{diag}}$.}
+Fix a site $i\in\{1,\dots,n\}$ and conditional spin configuration $\sigma_{\setminus i}\in\{-1,+1\}^{n-1}$, and let
+\[
+  X \;:=\; \frac{\beta}{n}\sum_{\ell\neq i}\sigma_\ell
+\]
+be the local magnetic field at site $i$. On the flip edge $\{\sigma_-,\sigma_+\}$ with $\sigma_i=\pm 1$, we have $H_\pm = H_0 \mp X$, so $a=\rho_-=e^{H_0+X}$, $b=\rho_+=e^{H_0-X}$ ($u=\frac{1}{2}\ln(b/a)=-X$), $p = Q_{\HB}(\sigma_-,\sigma_+)=\frac{1}{1+e^{-2X}} = \frac{e^X}{2\cosh X}$, and $w_i = \pi_- p = \frac{e^{-H_0}}{2\cosh X}$ (up to $Z^{-1}$). Therefore, up to the common factor $2^n Z^{-1}$ which cancels in $\cB/\cA$:
+\begin{align*}
+  w_i\,\theta(a,b) &= \frac{e^{-H_0}}{2\cosh X}\cdot e^{H_0}\frac{\sinh X}{X} \;=\; \frac{\tanh X}{2X}, \\
+  w_i\,m_p(a,b) &= \frac{e^{-H_0}}{2\cosh X}\Big(\frac{e^{-X}}{2\cosh X}e^{H_0+X} + \frac{e^X}{2\cosh X}e^{H_0-X}\Big) \;=\; \frac{1}{2\cosh^2 X}, \\
+  w_i\,\Phi_p(a,b) &= \frac{1}{2}w_i\theta(a,b) + \frac{1}{2}w_i m_p(a,b)\frac{\sinh^2 X}{X^2}
+                    = \frac{\tanh X}{2X}\left(\frac{1}{2} + \frac{\tanh X}{2X}\right).
+\end{align*}
+Since every undirected edge has $(\Delta_i\psi)^2 = 4$ and there are $2^{n-1}$ choices of $\sigma_{\setminus i}$ (averaging with respect to independent uniform Rademacher spins $\sigma_\ell\in\{-1,+1\}$), summing over all $n$ sites yields the exact Rademacher expectations (dividing by $2^{n+1}Z^{-1}$):
+\begin{equation}\label{eq:A_Bdiag_exact}
+  \cA \;=\; n\,\E\!\left[\frac{\tanh X}{X}\right],
+  \qquad
+  \cB_{\mathrm{diag}} \;=\; n\,\E\!\left[\frac{\tanh X}{X}\left(\frac{1}{2} + \frac{\tanh X}{2X}\right)\right].
+\end{equation}
+Expanding the smooth even function $\frac{\tanh X}{X} = 1 - \frac{1}{3}X^2 + \frac{2}{15}X^4 + O(X^6)$ and using the exact Rademacher moments
+\[
+  \E[X^2] = \frac{(n-1)\beta^2}{n^2} = \frac{\beta^2}{n} - \frac{\beta^2}{n^2},
+  \qquad
+  \E[X^4] = \frac{\big(3(n-1)^2 - 2(n-1)\big)\beta^4}{n^4} = O\!\left(\frac{\beta^4}{n^2}\right)
+\]
+(and $\E[X^{2k}] \le (2k-1)!!\,(\beta^2/n)^k$ by Khintchine's inequality, controlling the Lagrange remainder uniformly to $O_\beta(n^{-2})$!), we obtain
+\begin{align}
+  \frac{\cA}{n} &= 1 - \frac{\beta^2}{3n} + O_\beta\!\left(\frac{1}{n^2}\right), \label{eq:A_exp}\\
+  \frac{\cB_{\mathrm{diag}}}{n} &= \E\!\left[1 - \frac{1}{2}X^2 + O(X^4)\right] = 1 - \frac{\beta^2}{2n} + O_\beta\!\left(\frac{1}{n^2}\right). \label{eq:Bdiag_exp}
+\end{align}
+
+\medskip\noindent\textbf{Step 2: Exact 1D Rademacher reduction and Taylor expansion of $\cB_{\mathrm{cross}}$.}
+Fix an unordered pair $\{i,j\}$ and configuration $\sigma_{\setminus\{i,j\}}\in\{-1,+1\}^{n-2}$, and set
+\[
+  Y \;:=\; \frac{\beta}{n}\sum_{\ell\notin\{i,j\}}\sigma_\ell.
+\]
+On the four-cycle $\{(s_1,s_2)\in\{-1,+1\}^2\}$, the conditional Hamiltonian is $H(s_1,s_2) = H_0 - J s_1 s_2 - Y(s_1+s_2)$ with $J=\beta/n$. Again $e^{\pm H_0}$ cancels identically between $\pi$ and $\rho$, leaving the pure $2$-variable function $f_{\mathrm{cross}}(J,Y)$ (where $g_B=g_T=g_L=g_R=2$ contributes a factor of $4$, matching our normalization $2^{n+1}Z^{-1}$ with factor $\frac{1}{2}$ for the $2^{n-2}$ averaging):
+\begin{equation}\label{eq:Bcross_exact}
+  \cB_{\mathrm{cross}} \;=\; \frac{n(n-1)}{2}\,\E\big[f_{\mathrm{cross}}(J,Y)\big],
+\end{equation}
+where, denoting $h_{s_1,s_2}:=-J s_1 s_2 - Y(s_1+s_2)$, $\tilde\pi_{s_1,s_2}:=e^{-h_{s_1,s_2}}$, $r_{s_1,s_2}:=e^{h_{s_1,s_2}}$, $c_{00}=\tilde\pi_{00}q_{00\to 10}q_{00\to 01}$ (and similarly $c_{10},c_{01},c_{11}$), we have
+\begin{align}
+  f_{\mathrm{cross}}(J,Y)
+  &:= c_{00}(\theta_B+\theta_L) - c_{10}(\theta_B+\theta_R) - c_{01}(\theta_T+\theta_L) + c_{11}(\theta_T+\theta_R) \nonumber\\
+  &\quad + \frac{1}{2}\Big[c_{00}\theta_{1,B}(r_{01}-r_{00}) + c_{10}\theta_{2,B}(r_{11}-r_{10}) \nonumber\\
+  &\qquad\quad + c_{01}\theta_{1,T}(r_{00}-r_{01}) + c_{11}\theta_{2,T}(r_{10}-r_{11}) \nonumber\\
+  &\qquad\quad + c_{00}\theta_{1,L}(r_{10}-r_{00}) + c_{01}\theta_{2,L}(r_{11}-r_{01}) \nonumber\\
+  &\qquad\quad + c_{10}\theta_{1,R}(r_{00}-r_{10}) + c_{11}\theta_{2,R}(r_{01}-r_{11})\Big]. \label{eq:fcross_def}
+\end{align}
+Observe three exact structural symmetries of $f_{\mathrm{cross}}(J,Y)$:
+\begin{enumerate}
+  \item $f_{\mathrm{cross}}(0,Y)\equiv 0$ identically for all $Y\in\R$ (indeed, at $J=0$ the conditional spins factorize, $c_{00}=c_{10}=c_{01}=c_{11}$, and $r_{00}r_{11}=r_{10}r_{01}$ with $\theta_{1,B}(r_{01}-r_{00})+\theta_{2,B}(r_{11}-r_{10}) = (e^{-2Y}-1)\theta_B$ cancelling edge $T$ identically!).
+  \item $f_{\mathrm{cross}}(J,-Y) = f_{\mathrm{cross}}(J,Y)$ is an \emph{even} real-analytic function of $Y$ on $\R\times\R$.
+\end{enumerate}
+Therefore $f_{\mathrm{cross}}(J,Y)$ has a convergent Taylor expansion around $(0,0)$ containing only powers $J^a Y^{2b}$ with $a\ge 1$. Let us compute the three leading terms ($J$, $J^2$, and $J Y^2$) explicitly!
+\begin{itemize}
+  \item \emph{Coefficient of $J$ and $J^2$ (at $Y=0$):} At $Y=0$, $h_{00}=h_{11}=-J$ and $h_{10}=h_{01}=+J$, so $r_{00}=r_{11}=e^{-J}$, $r_{10}=r_{01}=e^J$, all four edges have $\theta_e = \frac{\sinh J}{J}$, $c_{00}=c_{11}=\frac{e^{-J}}{4\cosh^2 J}$, and $c_{10}=c_{01}=\frac{e^J}{4\cosh^2 J}$. Hence
+  \[
+    B_1(J,0) \;=\; 4(c_{00}-c_{10})\frac{\sinh J}{J} \;=\; -\frac{2\sinh^2 J}{J\cosh^2 J} \;=\; -\frac{2\tanh^2 J}{J}.
+  \]
+  On edge $B$, $(r_{00},r_{10})=(e^{-J},e^J)$ gives $u_B=+J$, $r_{01}-r_{00}=2\sinh J$, and $r_{11}-r_{10}=-2\sinh J$, so
+  \begin{align*}
+    c_{00}\theta_1(J)(2\sinh J) + c_{10}\theta_2(J)(-2\sinh J)
+    &= \frac{2\sinh J}{4\cosh^2 J}\big(e^{-J}\theta_1(J) - e^J\theta_2(J)\big) \\
+    &= -\frac{\sinh^2 J}{2J\cosh^2 J}\cL(J).
+  \end{align*}
+  All four edges contribute identically to $B_2(J,0)$. Summing with the prefactor $\frac{1}{2}$ yields the exact closed-form identity at $Y=0$:
+  \begin{equation}\label{eq:fcross_Y0}
+    f_{\mathrm{cross}}(J,0) \;=\; -\frac{2\tanh^2 J}{J} - \frac{\tanh^2 J}{J}\cL(J) \;=\; -2J - \frac{1}{3}J^2 + O(J^3).
+  \end{equation}
+  \item \emph{Coefficient of $J Y^2$ ($\partial_J f_{\mathrm{cross}}(0,Y)$):} Expanding the exact corner weights around $J=0$ for fixed $Y\in\R$ gives
+  \begin{align*}
+    c_{00} &= \frac{1 - J + 2J\tanh Y}{4\cosh^2 Y} + O(J^2),\qquad
+    c_{10} = c_{01} = \frac{1 + J}{4\cosh^2 Y} + O(J^2),\\
+    c_{11} &= \frac{1 - J - 2J\tanh Y}{4\cosh^2 Y} + O(J^2).
+  \end{align*}
+  By symmetry $\theta_L=\theta_B$ and $\theta_R=\theta_T$, where at $J=0$ we have $\theta_B = e^Y\sh(Y)$ and $\theta_T = e^{-Y}\sh(Y)$. Since $B_1 = 2c_{00}\theta_B - (c_{10}+c_{01})(\theta_B+\theta_T) + 2c_{11}\theta_T$ vanishes identically when $c_{00}=c_{10}=c_{01}=c_{11}$, only $\partial_J c$ contributes to $\partial_J B_1(0,Y)$:
+  \begin{align*}
+    \partial_J B_1(0,Y)
+    &= \frac{\sh(Y)}{4\cosh^2 Y}\Big[2(-1+2\tanh Y)e^Y - 2(e^Y+e^{-Y}) + 2(-1-2\tanh Y)e^{-Y}\Big] \\
+    &= \frac{\sh(Y)}{\cosh^2 Y}\left(-2\cosh Y + 2\frac{\sinh^2 Y}{\cosh Y}\right)
+     \;=\; -\frac{2\sh(Y)}{\cosh^3 Y} \;=\; -2 + \frac{8}{3}Y^2 + O(Y^4).
+  \end{align*}
+  For $B_2$, symmetry between horizontal and vertical edges gives $B_2 = c_{00}\theta_{1,B}(r_{01}-r_{00}) + c_{10}\theta_{2,B}(r_{11}-r_{10}) + c_{01}\theta_{1,T}(r_{00}-r_{01}) + c_{11}\theta_{2,T}(r_{10}-r_{11})$. Expanding $r_{00}=e^{2Y-J}$, $r_{10}=r_{01}=e^J$, $r_{11}=e^{-2Y-J}$ and $\theta_{1,B}=\frac{1}{2}-\frac{Y-J}{3}+O(2)$, $\theta_{2,B}=\frac{1}{2}+\frac{Y-J}{3}+O(2)$, $\theta_{1,T}=\frac{1}{2}-\frac{Y+J}{3}+O(2)$, $\theta_{2,T}=\frac{1}{2}+\frac{Y+J}{3}+O(2)$ at order $J^1 Y^2$:
+  \begin{itemize}
+    \item The $\partial_J c \cdot (\theta\Delta r)|_{J=0}$ contribution at order $Y^2$ is $\frac{1}{4}\big[(-\frac{5}{3}) + (\frac{1}{3}) + (\frac{1}{3}) + (-\frac{5}{3})\big]Y^2 = -\frac{2}{3}Y^2$, since $(-1+2Y)(\frac{1}{2}-\frac{Y}{3})(-2Y-2Y^2) = Y - \frac{5}{3}Y^2 + O(Y^3)$ (and $Y\mapsto -Y$ for $c_{11}$), while $(\frac{1}{2}+\frac{Y}{3})(-2Y+2Y^2) = -Y + \frac{1}{3}Y^2 + O(Y^3)$ (and $Y\mapsto -Y$ for $c_{01}$).
+    \item The $c|_{J=0}\cdot \partial_J(\theta\Delta r)$ contribution has zero $Y^2$ coefficient, because $c_{00}=c_{10}=c_{01}=c_{11}=\frac{1-Y^2}{4}+O(Y^4)$ at $J=0$ pairs $\theta_{1,B}-\theta_{1,T}=\frac{2}{3}J(1-Y)+O(J^2+JY^2)$ against $r_{01}-r_{00}=-2Y(1+Y)+O(Y^3)$ and $\theta_{2,B}-\theta_{2,T}=-\frac{2}{3}J(1+Y)+O(J^2+JY^2)$ against $r_{11}-r_{10}=-2Y(1-Y)+O(Y^3)$, whose $J Y^2$ terms cancel identically.
+  \end{itemize}
+  Summing $\partial_J B_1(0,Y) + \partial_J B_2(0,Y)$ yields
+  \begin{equation}\label{eq:dfcross_dJ}
+    \partial_J f_{\mathrm{cross}}(0,Y) \;=\; \left(-2 + \frac{8}{3}Y^2\right) - \frac{2}{3}Y^2 + O(Y^4) \;=\; -2 + 2Y^2 + O(Y^4).
+  \end{equation}
+\end{itemize}
+Combining~\eqref{eq:fcross_Y0} and~\eqref{eq:dfcross_dJ} with Taylor's theorem with Lagrange remainder (since $f_{\mathrm{cross}}(J,Y)$ is smooth and bounded uniformly on $|J|\le \beta$, $|Y|\le\beta$ by a constant $C(\beta)$ depending only on $\beta$!) gives
+\begin{equation}\label{eq:fcross_taylor}
+  f_{\mathrm{cross}}(J,Y) \;=\; -2J - \frac{1}{3}J^2 + 2 J Y^2 + R_{\mathrm{cross}}(J,Y),
+  \qquad |R_{\mathrm{cross}}(J,Y)| \;\le\; C(\beta)\big(J^3 + J^2 Y^2 + J Y^4\big).
+\end{equation}
+Taking the Rademacher expectation with $J=\beta/n$, $\E[Y^2]=\frac{(n-2)\beta^2}{n^2}=\frac{\beta^2}{n}+O(n^{-2})$, $\E[Y^4]=O_\beta(n^{-2})$, and multiplying by $\frac{n-1}{2}$ in~\eqref{eq:Bcross_exact} yields
+\begin{align}
+  \frac{\cB_{\mathrm{cross}}}{n}
+  &= \frac{n-1}{2}\left(-\frac{2\beta}{n} - \frac{\beta^2}{3n^2} + \frac{2\beta^3}{n^2} + O_\beta\!\left(\frac{1}{n^3}\right)\right) \nonumber\\
+  &= -\beta + \frac{\beta - \tfrac{1}{6}\beta^2 + \beta^3}{n} + O_\beta\!\left(\frac{1}{n^2}\right). \label{eq:Bcross_exp}
+\end{align}
+
+\medskip\noindent\textbf{Step 3: Exact Rayleigh quotient assembly.}
+Adding~\eqref{eq:Bdiag_exp} and~\eqref{eq:Bcross_exp} and dividing by~\eqref{eq:A_exp} gives
+\begin{align*}
+  R_n(\beta) \;=\; \frac{\cB_{\mathrm{diag}}+\cB_{\mathrm{cross}}}{\cA}
+  &= \frac{(1-\beta) + \frac{\beta - \tfrac{2}{3}\beta^2 + \beta^3}{n} + O_\beta(n^{-2})}{1 - \frac{\beta^2}{3n} + O_\beta(n^{-2})} \\
+  &= (1-\beta) + \frac{\big(\beta - \tfrac{2}{3}\beta^2 + \beta^3\big) + \tfrac{1}{3}\beta^2(1-\beta)}{n} + O_\beta\!\left(\frac{1}{n^2}\right) \\
+  &= (1-\beta) + \frac{\beta - \tfrac{1}{3}\beta^2 + \tfrac{2}{3}\beta^3}{n} + O_\beta\!\left(\frac{1}{n^2}\right).
+\end{align*}
+Since $\kappa_{\EM}(\CW_{n,\beta})\le R_n(\beta)$, \eqref{eq:thm4_asymp} follows immediately. For every $\beta>1$, $1-\beta<0$ forces $\kappa_{\EM}(\CW_{n,\beta})<0$ for all sufficiently large $n$. At $\beta=1$, $1 - \frac{1}{3} + \frac{2}{3} = \frac{4}{3}$ (\texttt{theorem4\_critical\_coeff\_at\_one} in Lean~4.36.0), giving~\eqref{eq:thm4_crit}, which lies at least a factor $\Omega(\sqrt{n})$ below the rate-$1$-per-site critical spectral gap $\lambda_1(\CW_{n,1})=\Theta(n^{-1/2})$~\cite{DingLubetzkyPeres2009} regardless of the sign of $\kappa_{\EM}(\CW_{n,1})$.
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig1_cw_phase_diagram.pdf}
+  \caption{(a) Complete Curie--Weiss entropic Ricci curvature phase diagram $\beta\in[0,2]$, showing Fathi--Maas~(2016) ($\beta\approx 0.284$), EHMT~(2017) ($\beta=0.50$), our all-external-field interval-certified regime (Theorem~\ref{thm:allfield}, $\beta\le 0.715$, green), and our exact parameter-free uniform-measure upper bound $R_n(\beta)$ (Theorem~\ref{thm:collapse}, plunging strictly negative for every $\beta>1$, red). (b) Log-log scaling at criticality $\beta=1$, demonstrating the sharp $\Theta(\sqrt{n})$ separation between the spectral gap $\lambda_1(\CW_{n,1})=\Theta(n^{-1/2})$ and the entropic Ricci curvature upper bound $\kappa_{\EM}(\CW_{n,1})\le R_n(1)=\frac{4}{3n}+O(n^{-2})$.}
+  \label{fig:cw_phase}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact 80-digit evaluations of the Theorem~\ref{thm:collapse} uniform-measure Rayleigh quotient $R_n(\beta)\ge\kappa_{\EM}(\CW_{n,\beta})$ across subcritical, critical ($\beta=1$), and supercritical ($\beta>1$) regimes (\texttt{data/certificate.json}), independently cross-checked against the exact $(n+1)$-state lumped Curie--Weiss birth--death chain in \texttt{tests/test\_ising\_4cycle.py}.}
+\label{tab:thm4}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$\beta$ & $R_{20}(\beta)$ & $R_{100}(\beta)$ & $R_{200}(\beta)$ & $200\big(R_{200}(\beta)-(1-\beta)\big)$ & Exact $c_1(\beta)=\beta-\tfrac{1}{3}\beta^2+\tfrac{2}{3}\beta^3$ \\
+\midrule
+$0.50$ & $+0.524690$ & $+0.504987$ & $+0.502497$ & $0.499320$ & $0.500000$ \\
+$0.80$ & $+0.244433$ & $+0.209191$ & $+0.204617$ & $0.923461$ & $0.928000$ \\
+$1.00$ & $+0.061909$ & $+0.013109$ & $+0.006609$ & $1.321837$ & $1.333333$ \\
+$1.05$ & $+0.016930$ & $-0.035733$ & $-0.042799$ & $1.440101$ & $1.454250$ \\
+$1.20$ & $-0.116304$ & $-0.181769$ & $-0.190766$ & $1.846811$ & $1.872000$ \\
+$1.50$ & $-0.374570$ & $-0.471300$ & $-0.485339$ & $2.932128$ & $3.000000$ \\
+$2.00$ & $-0.779508$ & $-0.944742$ & $-0.971268$ & $5.746319$ & $6.000000$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Exploratory Exact Four-Cycle Phase Boundary and Open Problems}\label{sec:exploration}
+
+To distinguish clearly between our rigorously proved theorems (Theorems~\ref{thm:4cycle}--\ref{thm:collapse}) and the ultimate geometric capacity of the fractional four-cycle decomposition, this section reports exploratory numerical observations on the exact four-cycle functional $\Lambda_{\mathrm{4cyc}}(J,\lambda;h_1,h_2)$ itself (without the Bregman--Schur relaxation of Proposition~\ref{prop:3dcurl}) and formulates three open problems.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig3_local_field_landscape.pdf}
+  \caption{(a) Singularity-free compactification of the Bregman--Langevin four-cycle score on the closed square $(t_1,t_2)=(\tanh h_1,\tanh h_2)\in[-1,1]^2$ for $2\mathrm{D}$ $\Z^2$ ($J=0.128$), illustrating smooth positivity across the entire boundary $|t_k|=1$ and exact diagonal symmetry. (b) Diagonal local-field profile $h_1=h_2=h\ge 0$ in the small-$J$ Curie--Weiss limit ($\lambda\tau=\beta$), illustrating the interior Bregman trough near $h\approx 0.6$ and the sharp large-field asymptote $\beta_\infty\approx 0.9720704$.}
+  \label{fig:landscape}
+\end{figure}
+
+Direct numerical optimization of the unrelaxed four-cycle functional $\Lambda_{\mathrm{4cyc}}(J,\lambda;h_1,h_2)$ over $(a,b,c,d)\in\R_{>0}^4$ and $\psi\in\R^4$ reveals two striking phenomena (Figure~\ref{fig:thresholds}, blue bars; Figure~\ref{fig:landscape}):
+\begin{enumerate}
+  \item \textbf{Near-Dobrushin exact four-cycle envelope:} Across every $d$-regular geometry, the unrelaxed all-field threshold $d\tanh J_*(d)$ at which $\inf_{(h_1,h_2)\in\R^2}\Lambda_{\mathrm{4cyc}}(J,d;h_1,h_2)=0$ reaches $95\%$--$97.2\%$ of the Dobrushin threshold $D_{\tanh}=1$ ($d\tanh J_*\approx 0.950$ on $2\mathrm{D}$ $\Z^2$, $0.952$ on $3\mathrm{D}$ $\Z^3$, $0.955$ on $4\mathrm{D}$ $\Z^4$, $0.958$ on $6\mathrm{D}$ $\Z^6$, and $0.971$ on $\CW_{1001}$).
+  \item \textbf{Exact large-field threshold $\beta_\infty \approx 0.9720704$:} In the small-$J$ limit ($\lambda\tau=\beta$, $J\to 0$) along the large-field diagonal $h_1=h_2\to+\infty$ ($t_1=t_2\to 1$), the exact $1$-edge balance on edge $B$ gives the sharp large-field asymptote
+  \[
+    \beta_\infty \;:=\; \inf_{u\in\R}\frac{\frac{1}{2} + \frac{1}{2}e^u\frac{\sinh u}{u}}{\max(0, 1+\cL(u))} \;\approx\; 0.97207040
+  \]
+  (attained near $u\approx -0.355$), whereas near $h_1=h_2=0$ the exact four-cycle functional exhibits local-field stabilization $\Lambda_{\mathrm{4cyc}}(1/n,n-1;h,h) = \frac{13}{16n} + \frac{1}{2}h^2 - O(h^4)$ before dipping toward the large-field asymptote $\beta_\infty$.
+\end{enumerate}
+
+These observations motivate three sharp open problems:
+\begin{openproblem}[Closing the All-Field Gap to $\beta_\infty\approx 0.97207$ or $\beta_c=1$]
+Can a sharper joint $(g_B,g_T,g_L,g_R)$ relaxation of the four-cycle functional—avoiding the edge-by-edge decoupling of Proposition~\ref{prop:3dcurl}—rigorously certify $\kappa_{\EM}(\CW_{n,\beta})>0$ uniformly over all external fields all the way up to $\beta_\infty\approx 0.9720704$ (and on $d$-regular graphs up to $d\tanh J \approx 0.95$)? Does $\kappa_{\EM}(\CW_{n,\beta})>0$ hold for every $\beta\in(0,1)$ at zero external field (since $h_1,h_2$ are $O(\beta)$ with high probability, or via global cancellation across four-cycles beyond the pointwise minimum in~\eqref{eq:thm1_decomp})?
+\end{openproblem}
+
+\begin{openproblem}[Exact Sign and Scaling of $\kappa_{\EM}(\CW_{n,1})$ at Criticality]
+Theorem~\ref{thm:collapse} proves $\kappa_{\EM}(\CW_{n,1})\le \frac{4}{3n}+O(n^{-2})$. Is $\kappa_{\EM}(\CW_{n,1})$ actually strictly positive of order $+\Theta(n^{-1})$ for all $n\ge 2$, or does a non-uniform perturbation of $\rho$ push $\kappa_{\EM}(\CW_{n,1})$ strictly negative for large $n$?
+\end{openproblem}
+
+\begin{openproblem}[Multi-Plaquette Bochner Decompositions on $2\mathrm{D}$ $\Z^2$]
+Pairwise four-cycle decompositions are inherently bounded by the Dobrushin uniqueness threshold $d\tanh J = 1$ ($J\approx 0.255$ on $2\mathrm{D}$ $\Z^2$), well below the Onsager critical point $J_c = \frac{1}{2}\ln(1+\sqrt{2})\approx 0.4407$. Can a multi-plaquette or block-spin Bochner--Bregman decomposition break $D_{\tanh}=1$ on $2\mathrm{D}$ $\Z^2$?
+\end{openproblem}
+
+\section{Machine-Verified Formalization and Reproducibility Audit}\label{sec:audit}
+
+All algebraic, Maclaurin, and numerical components of this paper are backed by a fully reproducible, open-source MIT companion artifact (\url{https://github.com/lluiseriksson/entropic-ricci-ising-4cycle-dobrushin}) verified across three independent layers:
+\begin{enumerate}
+  \item \textbf{Constructive \texttt{Init}-only Lean~4.36.0 Kernel (\texttt{lean/IsingFourCycle/Core.lean}):}
+  Built with \texttt{warningAsError = true}, zero Mathlib or external dependencies, zero \texttt{sorry}, and zero \texttt{Classical.choice} (audited via \texttt{lean/IsingFourCycle/AuditAxioms.lean}). All $24/24$ formalized theorems—covering the core algebraic, rational, Maclaurin-coefficient, Schur-factorization, and benchmark identities (complementing the analytic proofs and interval certifier)—depend solely on \texttt{[propext, Quot.sound]} (21 theorems) or no axioms at all (3 decidable arithmetic theorems), as summarized in Table~\ref{tab:lean}.
+  \item \textbf{AST-Audited Zero-Float, Zero-Transcendental-in-Loop Interval Certifier (\texttt{src/certify\_ising\_4cycle.py}):}
+  Verified by Python AST inspection to contain zero floating-point literals, zero \texttt{float()} calls, and zero calls to \texttt{exp}/\texttt{ln}/\texttt{tanh} inside the Theorem~\ref{thm:allfield} box loop. Produces \texttt{data/certificate.json} with canonical hash
+  \begin{center}
+    {\footnotesize\texttt{CERT\_SHA256 = 868b71a8b898c54e40ed187c90e3a87b885fda5b4304bf1958ae99ca90d89a73},}
+  \end{center}
+  certifying all six Book Lemma slacks to $80$ digits, all rational four-corner identities to $< 10^{-79}$, all $12$ full-range Theorem~\ref{thm:allfield} / Corollary~\ref{cor:cw_uniform} regimes ($44{,}187$ total certified boxes) to $50$ digits with $10^{-30}$ guards, and all $7$ Theorem~\ref{thm:collapse} Curie--Weiss regimes to $80$ digits.
+  \item \textbf{Independent \texttt{pytest -W error -v} Test Suite (\texttt{tests/test\_ising\_4cycle.py}):}
+  Passes $6/6$ strict tests, including: (i) AST zero-float audit; (ii) Lean~4.36.0 purity and $24$-theorem axiom audit; (iii) AST zero-transcendental-in-box-loop audit; (iv) exact \texttt{CERT\_SHA256} and schema check; (v) independent full $2^n$-state Ising Erbar--Maas verification on bipartite $C_4$, frustrated antiferromagnetic $K_3$, and heterogeneous spin-glass $K_4$ with nonzero external fields (confirming exact gauge invariance to $<10^{-12}$ and $\cB/\cA\ge 0.002$ across random $(\rho,\psi)$); and (vi) independent $(n+1)$-state lumped Curie--Weiss birth--death chain verification of Theorem~\ref{thm:collapse} matching Table~\ref{tab:thm4} to $<10^{-5}$.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of all 24 constructively verified theorems in \texttt{lean/IsingFourCycle/Core.lean} (Lean~4.36.0, \texttt{Init}-only, \texttt{warningAsError = true}, $0$ \texttt{sorry}, $0$ \texttt{Classical.choice}).}
+\label{tab:lean}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+Lean Theorem Identifier & Mathematical Role in Paper & Axiom Footprint \\
+\midrule
+\texttt{four\_corner\_no\_cstar\_identity} & Theorem~\ref{thm:4cycle}: No-$c_*$ curl identity & \texttt{[propext, Quot.sound]} \\
+\texttt{four\_corner\_B1\_decomposition} & Theorem~\ref{thm:4cycle}: Exact $B_1$ curl/off-diag split & \texttt{[propext, Quot.sound]} \\
+\texttt{balanced\_corner\_sum\_identity} & Theorem~\ref{thm:4cycle}: $(w_B+w_T)\Delta q_2=(w_L+w_R)\Delta q_1$ & \texttt{[propext, Quot.sound]} \\
+\texttt{rational\_corner\_diff\_B} & Theorem~\ref{thm:4cycle}: Rational $(t_1,t_2,\tau)$ corner difference & \texttt{[propext, Quot.sound]} \\
+\texttt{rational\_corner\_avg\_B} & Theorem~\ref{thm:4cycle}: Rational $(t_1,t_2,\tau)$ corner average & \texttt{[propext, Quot.sound]} \\
+\texttt{rational\_walsh\_corner\_00} & Theorem~\ref{thm:4cycle}: Walsh--Hadamard corner expansion & \texttt{[propext, Quot.sound]} \\
+\texttt{rho1\_harmonic\_mean\_identity} & Section~\ref{sec:thm1}: Harmonic-mean identity at $\rho\equiv 1$ & \texttt{[propext, Quot.sound]} \\
+\texttt{gauge\_invariance\_B1} & Theorem~\ref{thm:4cycle}(i): Exact $J\leftrightarrow -J$ gauge invariance & \texttt{[propext, Quot.sound]} \\
+\texttt{weighted\_pythagoras} & Lemma~\ref{lem:A} \& Prop.~\ref{prop:3dcurl}: Weighted Pythagoras & \texttt{[propext, Quot.sound]} \\
+\texttt{curl\_projection\_excess\_bound} & Section~\ref{sec:book}: Curl-projection excess bound & \texttt{[propext, Quot.sound]} \\
+\texttt{weighted\_curl\_projection\_bound} & Section~\ref{sec:allfield}: General-field curl projection & \texttt{[propext, Quot.sound]} \\
+\texttt{book\_lemma\_A\_half} & Lemma~\ref{lem:A}: Curl-orthogonal Cauchy--Schwarz & \texttt{[propext, Quot.sound]} \\
+\texttt{maclaurin\_book\_lemma\_B} & Lemma~\ref{lem:B}: Positive Maclaurin coefficients & \texttt{[propext, Quot.sound]} \\
+\texttt{maclaurin\_book\_lemma\_B\_prime} & Lemma~\ref{lem:B}: $2^n > 3n-2$ ($\forall n\ge 3$) & \texttt{[propext, Quot.sound]} \\
+\texttt{maclaurin\_book\_lemma\_F\_edge} & Lemma~\ref{lem:B}: $(b-a)^2\le 12m(m-\theta)$ Maclaurin & \texttt{[propext, Quot.sound]} \\
+\texttt{large\_field\_det\_factorization} & Section~\ref{sec:exploration}: Large-field determinant factorization & \texttt{[propext, Quot.sound]} \\
+\texttt{schur\_delta\_TB\_identity} & Section~\ref{sec:allfield}: $\tau$-factored Schur excess~\eqref{eq:schur_delta} & \texttt{[propext, Quot.sound]} \\
+\texttt{skew\_diff\_minus\_identity} & Section~\ref{sec:allfield}: Skew factorization $b_{12}-u_H$~\eqref{eq:skew_factor} & \texttt{[propext, Quot.sound]} \\
+\texttt{skew\_diff\_plus\_identity} & Section~\ref{sec:allfield}: Skew factorization $b_{12}+u_H$~\eqref{eq:skew_factor} & \texttt{[propext, Quot.sound]} \\
+\texttt{lemma\_E\_discriminant\_identity} & Lemma~\ref{lem:E}: Closed-form discriminant $1-\tau^2$ & \texttt{[propext, Quot.sound]} \\
+\texttt{theorem4\_critical\_coeff\_at\_one} & Theorem~\ref{thm:collapse}: Exact $c_1(1)=\frac{4}{3}$ & \emph{no axioms} \\
+\texttt{theorem4\_coeff\_at\_half} & Theorem~\ref{thm:collapse}: Exact $c_1(\tfrac{1}{2})=\frac{1}{2}$ & \emph{no axioms} \\
+\texttt{threshold\_beats\_fathi\_maas\_and\_ehmt} & Theorem~\ref{thm:allfield}: $0.715 > 2.5\times 0.284$ \& $=1.43\times 0.50$ & \emph{no axioms} \\
+\texttt{theorem2\_cw\_critical\_margin} & Section~\ref{sec:exploration}: Zero-field $\frac{1}{16n}$ margin identity & \texttt{[propext, Quot.sound]} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{thebibliography}{9}
+
+\bibitem{BauerschmidtBodineau2019}
+R.~Bauerschmidt and T.~Bodineau,
+\emph{A very simple proof of the LSI for high temperature spin systems},
+J.\ Funct.\ Anal.\ \textbf{276} (2019), no.~8, 2582--2588.
+
+\bibitem{DingLubetzkyPeres2009}
+J.~Ding, E.~Lubetzky, and Y.~Peres,
+\emph{The mixing time evolution of Glauber dynamics for the mean-field Ising model},
+Comm.\ Math.\ Phys.\ \textbf{289} (2009), no.~2, 725--764.
+
+\bibitem{EHMT2017}
+M.~Erbar, C.~Henderson, G.~Menz, and P.~Tetali,
+\emph{Ricci curvature bounds for weakly interacting Markov chains},
+Electron.\ J.\ Probab.\ \textbf{22} (2017), paper no.~40, 23~pp.
+
+\bibitem{ErbarMaas2012}
+M.~Erbar and J.~Maas,
+\emph{Ricci curvature of finite Markov chains via convexity of the entropy},
+Arch.\ Ration.\ Mech.\ Anal.\ \textbf{206} (2012), no.~3, 997--1038.
+
+\bibitem{FathiMaas2016}
+M.~Fathi and J.~Maas,
+\emph{Entropic Ricci curvature bounds for discrete interacting systems},
+Ann.\ Appl.\ Probab.\ \textbf{26} (2016), no.~3, 1774--1806.
+
+\bibitem{Marton2015}
+K.~Marton,
+\emph{Logarithmic Sobolev inequalities in discrete product spaces: a proof by a transportation cost distance},
+arXiv:1507.02803 (2015).
+
+\bibitem{Mielke2013}
+A.~Mielke,
+\emph{Geodesic convexity of the relative entropy in reversible Markov chains},
+Calc.\ Var.\ Partial Differential Equations \textbf{48} (2013), no.~1--2, 1--31.
+
+\end{thebibliography}
+
+\end{document}

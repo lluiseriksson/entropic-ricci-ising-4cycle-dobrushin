@@ -1,0 +1,48 @@
+name: Verify YM-261 Lean 4.36.0 + Zero-Float Certifier + Pytest
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python test dependencies
+        run: python -m pip install --upgrade pip pytest numpy
+
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Build Lean 4.36.0 Init-only kernel (-DwarningAsError=true) and audit axioms
+        working-directory: lean
+        run: |
+          lake build IsingFourCycle
+          lake build IsingFourCycle.AuditAxioms > audit.log 2>&1
+          cat audit.log
+          if grep -q "Classical.choice" audit.log; then
+            echo "ERROR: Classical.choice detected!"
+            exit 1
+          fi
+          if grep -q "sorryAx" audit.log; then
+            echo "ERROR: sorryAx detected!"
+            exit 1
+          fi
+
+      - name: Run AST-audited zero-float all-R^2 interval certifier
+        run: python src/certify_ising_4cycle.py
+
+      - name: Run strict pytest verification suite
+        run: pytest -W error -v
