@@ -93,7 +93,7 @@ Two fundamental open questions remained:
   \item[(Q2)] \emph{What is the exact behavior of $\kappa_{\EM}(\CW_{n,\beta})$ at and beyond the ferromagnetic phase transition $\beta_c = 1$? Since the continuous-time rate-$1$-per-site spectral gap scales as $\lambda_1(\CW_{n,1})=\Theta(n^{-1/2})$~\cite{DingLubetzkyPeres2009} (corresponding to discrete-time relaxation time $t_{\mathrm{rel}}=\Theta(n^{3/2})$), does $\kappa_{\EM}(\CW_{n,1})$ track $\Theta(n^{-1/2})$ or drop strictly faster?}
 \end{enumerate}
 
-This paper resolves both questions through four theorems. Throughout, we normalize the heat-bath Glauber generator $Q_{\HB}$ to rate $1$ per site (Definition~\ref{def:hb}), so that an uncoupled system ($J\equiv 0$) has $\kappa_{\EM}=1$, $\lambda_1=1$, and $\alpha_{\MLSI}=2$; passing to the $1/n$-rescaled generator $Q_{\HB}/n$ rescales $\kappa_{\EM},\lambda_1,\alpha_{\MLSI}$ identically by $1/n$ while leaving all coupling thresholds and dimensionless ratios invariant.
+This paper addresses both questions through four theorems (with the exact sign at criticality left as Open Problem~6.2). Throughout, we normalize the heat-bath Glauber generator $Q_{\HB}$ to rate $1$ per site (Definition~\ref{def:hb}), so that an uncoupled system ($J\equiv 0$) has $\kappa_{\EM}=1$, $\lambda_1=1$, and $\alpha_{\MLSI}=2$; passing to the $1/n$-rescaled generator $Q_{\HB}/n$ rescales $\kappa_{\EM},\lambda_1,\alpha_{\MLSI}$ identically by $1/n$ while leaving all coupling thresholds and dimensionless ratios invariant.
 
 \subsection{Statement of Main Results}
 
@@ -121,7 +121,7 @@ where
   C_{\mathrm{sym}}(\tau) \;:=\; \frac{1}{2} + \frac{3}{8\sqrt{1-\tau^2}} + \frac{(1 + c_E(\tau)\tau)^2}{4\big(\tfrac{1}{2} - \tau - c_E(\tau)\tau^2\big)},
   \qquad c_E(\tau) := \frac{3}{4\sqrt{1-\tau^2}}.
 \]
-In particular, for small-$J$ zero-field plaquettes ($\tau\to 0$, $\lambda\tau\to\beta$), \eqref{eq:thm2_book} proves purely analytically that $\Lambda_{\mathrm{4cyc}}(J,\lambda;0,0)>0$ for all $\beta < \sqrt{168}-12 \approx 0.96148$. (We emphasize that Theorem~\ref{thm:book} bounds the zero-field slice $h_1=h_2=0$ of the plaquette functional, revealing the analytic ceiling of the four-cycle method; full-model curvature $\kappa_{\EM}$ via Theorem~\ref{thm:4cycle} requires the all-field infimum over $(h_1,h_2)\in\R^2$, established next.)
+In particular, for small-$J$ zero-field plaquettes ($\tau\to 0$, $\lambda\tau\to\beta$), \eqref{eq:thm2_book} proves purely analytically that $\Lambda_{\mathrm{4cyc}}(J,\lambda;0,0)>0$ for all $\beta < \sqrt{168}-12 \approx 0.96148$. (We emphasize that Theorem~\ref{thm:book} bounds the zero-field slice $h_1=h_2=0$ of the plaquette functional, giving the analytic threshold of this computer-free relaxation; full-model curvature $\kappa_{\EM}$ via Theorem~\ref{thm:4cycle} requires the all-field infimum over $(h_1,h_2)\in\R^2$, established next.)
 \end{theorem}
 
 \begin{theorem}[Universal All-Graph, Heterogeneous-Coupling, All-Field Entropic Ricci Curvature]\label{thm:allfield}
@@ -275,7 +275,7 @@ where $\cA^{\square}, \cB_{\mathrm{diag}}^{\square}, \cB_{\mathrm{cross}}^{\squa
 yields~\eqref{eq:thm1_decomp}.
 
 \medskip\noindent\textbf{Step 4: Exact gauge invariance.}
-Flipping spin $\sigma_2\mapsto -\sigma_2$ on the four-cycle maps $(J,h_1,h_2)\mapsto (-J,h_1,-h_2)$, swaps $(00,10)\leftrightarrow(01,11)$, swaps edges $B\leftrightarrow T$, and negates $g_L\mapsto -g_L$, $g_R\mapsto -g_R$. Both $\cA^{\square}$ and $\cB_{\mathrm{diag}}^{\square}$ are manifestly invariant, and the exact polynomial identity \texttt{gauge\_invariance\_B1} (Lean~4.36.0) together with the corresponding edge-swap invariance of $\cB_{2,\mathrm{cross}}^{\square}$ proves $\Lambda_{\mathrm{4cyc}}(-J,\lambda;h_1,h_2)=\Lambda_{\mathrm{4cyc}}(J,\lambda;h_1,-h_2)$. Thus we assume $J>0$ without loss of generality.
+Flipping spin $\sigma_2\mapsto -\sigma_2$ on the four-cycle maps $(J,h_1,h_2)\mapsto (-J,h_1,-h_2)$, swaps $(00,10)\leftrightarrow(01,11)$ (so $(a,b)\leftrightarrow(c,d)$ and $(c_{00},c_{10})\leftrightarrow(c_{01},c_{11})$), swaps edges $B\leftrightarrow T$ (with $g_B\leftrightarrow g_T$), and reverses the orientation of edges $L,R$ (with $g_L\mapsto -g_L$, $g_R\mapsto -g_R$, and $\theta_{1,L}\leftrightarrow\theta_{2,L}$, $\theta_{1,R}\leftrightarrow\theta_{2,R}$). Both $\cA^{\square}$ and $\cB_{\mathrm{diag}}^{\square}$ are manifestly invariant; $\cB_{1,\mathrm{cross}}^{\square}$ is invariant by the exact polynomial identity \texttt{gauge\_invariance\_B1} (Lean~4.36.0); and every term of $\cB_{2,\mathrm{cross}}^{\square}$ in~\eqref{eq:B2_HV} is invariant because $B$ and $T$ swap roles while on $L$ (resp.\ $R$) both $g_L^2=(-g_L)^2$ and $c_{00}\theta_{1,L}(b-a)+c_{01}\theta_{2,L}(d-c)$ map identically to $c_{01}\theta_{2,L}(d-c)+c_{00}\theta_{1,L}(b-a)$. This proves $\Lambda_{\mathrm{4cyc}}(-J,\lambda;h_1,h_2)=\Lambda_{\mathrm{4cyc}}(J,\lambda;h_1,-h_2)$, so we assume $J>0$ without loss of generality.
 
 \medskip\noindent\textbf{Step 5: Exact rational $(t_1,t_2,\tau)$ parameterization and No-$c_*$ four-corner identity.}
 On the four-cycle $\{(s_1,s_2)\in\{-1,+1\}^2\}$ with $H(s_1,s_2)=-J s_1 s_2 - h_1 s_1 - h_2 s_2$, set $t_1=\tanh h_1$, $t_2=\tanh h_2$, $\tau=\tanh J$, and $\Gamma := (4 Z \cosh J \cosh h_1 \cosh h_2)^{-1}>0$. Using $e^{\pm h_k}=\cosh h_k(1\pm t_k)$ and $p_B=\frac{1}{1+e^{-2(h_1-J)}}=\frac{(1-\tau)(1+t_1)}{2(1-t_1\tau)}$ (and similarly for $p_T,p_L,p_R$), direct algebra yields the exact rational weights
@@ -503,7 +503,12 @@ and the Schur penalty is bounded by $\frac{\xi_T^2}{D_{\mathrm{Schur}}} \le \fra
 \]
 leaving a total Bregman+Schur penalty of at most $\big(\frac{(\lambda\tau)^2}{24(1-\tau)} + (\frac{1}{2}c_E(\tau) + \frac{(1+c_E\tau)^2}{4(\frac{1}{2}-\tau-c_E\tau^2)})\lambda\tau^2\big)A_H$ (and symmetrically on $\theta_T\ge\theta_B$ and on $\{L,R\}$).
 
-Next, absorb the off-diagonal term $B_{1,\mathrm{off}}$ using the remaining free curl $\frac{\lambda}{8}(X_H+X_V)\omega^2$ ($\alpha=\frac{1}{2}$) via Book Lemma~A (Lemma~\ref{lem:A}) with $b_1=\frac{1}{2\tau}$:
+Next, absorb the off-diagonal term $B_{1,\mathrm{off}}$ using the remaining free curl $\frac{\lambda}{8}(X_H+X_V)\omega^2$ ($\alpha=\frac{1}{2}$). At $h_1=h_2=0$, $\Delta q_1=\Delta q_2=\tau$, $c_B=c_T=c_L=c_R=\frac{w_B}{2}$, and $w_B\theta_B\le w_B m_B$ (so $x_e:=w_e\theta_e\le m_e:=w_e m_{p_e}$ with $M=M_H=M_V$); applying Book Lemma~A (Lemma~\ref{lem:A}) with $b_1=\frac{1}{2\tau}$ to both terms of~\eqref{eq:B1_off} gives
+\[
+  \lambda|B_{1,\mathrm{off}}|
+  \;\le\; \frac{\lambda\tau}{2}\Big[(1+\tau)(A_H+A_V) + (M_H+M_V) + \frac{1}{4\tau}(X_H+X_V)\omega^2\Big],
+\]
+where the curl term $\frac{\lambda}{8}(X_H+X_V)\omega^2$ cancels identically! Hence
 \[
   \frac{\lambda}{8}(X_H+X_V)\omega^2 + \lambda B_{1,\mathrm{off}}
   \;\ge\; -\frac{\lambda\tau}{2}(M_H+M_V) - \frac{\lambda\tau}{2}(1+\tau)(A_H+A_V).
@@ -535,6 +540,7 @@ for all $u\in\R$, with the analogous bounds $\ge a_H$ on edge $T$ (sign flipped 
   \qquad
   \mathrm{schur}_B(u) := \frac{\lambda c_B}{2w_B}\max_{\lambda_0\in\{0,1\}}\frac{\big(\xi_T(\lambda_0,u)/c_B\big)^2}{D_{\mathrm{Schur}}(\lambda_0,u)/c_B}.
 \]
+Here $\mathrm{rem}_B^{\mathrm{Breg}}$ upper-bounds the Proposition~\ref{prop:schur} Bregman remainder $\frac{\lambda}{2w_B}\big(c_B c_E(\tau_B)\tau_B^2 + c_T[(1-\lambda_0)c_C(\tau_T)+\lambda_0 c_E(\tau_T)]\tau_T^2\big)$ uniformly for all $\lambda_0\in[0,1]$ because $c_C(\tau)=\frac{1}{3(1-\tau^2)} \le \frac{4}{9} < \frac{3}{4} \le \frac{3}{4\sqrt{1-\tau^2}}=c_E(\tau)$ for all $|\tau|\le\frac{1}{2}$ (and every regime in Table~\ref{tab:cert_allR2} has $\tau_e\le\frac{2\tau_0}{1+\tau_0^2} < 0.26 < \frac{1}{2}$).
 Note that every coefficient $\frac{c_B-c_T}{w_B} = \frac{\tau(1+t_2)(t_1-t_2\tau)}{(1+t_1\tau)(1-t_2^2\tau^2)}$, $\frac{c_B\tau_B+c_T\tau_T}{w_B} = \frac{\tau(1+t_2)(1-t_1 t_2\tau)}{(1+t_1\tau)(1-t_2^2\tau^2)}$, $\frac{c_B}{w_B} = \frac{(1+t_2)(1-t_2\tau^2)}{2(1-t_2^2\tau^2)}$, and $\frac{c_T}{w_B} = \frac{(1+t_2)(1-t_1\tau)(1+t_2\tau^2)}{2(1+t_1\tau)(1-t_2^2\tau^2)}$ is a \emph{smooth, bounded rational function on the entire closed square $[-1,1]^2$} with zero singularities!
 
 \begin{proposition}[Exact 3D Curl Absorption and Opposite-Monotonicity Criterion]\label{prop:3dcurl}
@@ -805,7 +811,7 @@ Therefore $f_{\mathrm{cross}}(J,Y)$ has a convergent Taylor expansion around $(0
     \partial_J f_{\mathrm{cross}}(0,Y) \;=\; \left(-2 + \frac{8}{3}Y^2\right) - \frac{2}{3}Y^2 + O(Y^4) \;=\; -2 + 2Y^2 + O(Y^4).
   \end{equation}
 \end{itemize}
-Combining~\eqref{eq:fcross_Y0} and~\eqref{eq:dfcross_dJ} with Taylor's theorem with Lagrange remainder (since $f_{\mathrm{cross}}(J,Y)$ is smooth and bounded uniformly on $|J|\le \beta$, $|Y|\le\beta$ by a constant $C(\beta)$ depending only on $\beta$!) gives
+Combining~\eqref{eq:fcross_Y0} and~\eqref{eq:dfcross_dJ} with Taylor's theorem with Lagrange remainder—and symmetrizing via exact evenness $f_{\mathrm{cross}}(J,Y)=\frac{1}{2}\big(f_{\mathrm{cross}}(J,Y)+f_{\mathrm{cross}}(J,-Y)\big)$ so that all odd-in-$Y$ terms (such as $J Y^3$) vanish identically, while $f_{\mathrm{cross}}(0,Y)\equiv 0$ factors out $J$—gives, on $|J|\le\beta$, $|Y|\le\beta$,
 \begin{equation}\label{eq:fcross_taylor}
   f_{\mathrm{cross}}(J,Y) \;=\; -2J - \frac{1}{3}J^2 + 2 J Y^2 + R_{\mathrm{cross}}(J,Y),
   \qquad |R_{\mathrm{cross}}(J,Y)| \;\le\; C(\beta)\big(J^3 + J^2 Y^2 + J Y^4\big).
